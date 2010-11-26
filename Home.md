@@ -1,0 +1,1 @@
+Welcome to the irccloud-tools wiki!
