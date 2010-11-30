@@ -14,11 +14,6 @@ computer or log out of IRCCloud.com. This means when you come back, you'll be
 able to see what happened on IRC whilst you were away.
 
 
-### What will it cost?
-
-Free currently, will roll out monthly subscription as the beta progresses.
-We've not decided on a price yet.
-
 
 ### Can I run a local version of IRCCloud for my company/organisation?
 
