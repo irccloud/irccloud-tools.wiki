@@ -62,6 +62,11 @@ We plan to build/document the API, so in future import scripts should be
 possible.
 
 
+### Any API docs?
+
+Not really yet.. in the meantime, look at https://irccloud.com/chat/stream and also see this old bit still useful file: https://irccloud.com/static/api.txt
+
+
 ### What technologies does IRCCloud use?
 
 The backend is written in Erlang and PostgreSQL, the frontend is all HTML5. :)
