@@ -4,7 +4,7 @@ Copied from [its original gist](https://gist.github.com/631156).
 ### Which browsers does it work in?
 
 We've tested in modern versions of Firefox, Chrome and Safari. It currently
-doesn't work in IE. We plan to improve browser support in future.
+doesn't work in IE and has problems with Opera. We plan to improve browser support in future.
 
 
 ### Does IRCCloud act as a BNC/bouncer and stay connected when I go offline?
