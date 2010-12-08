@@ -83,4 +83,12 @@ One of the following reasons:
 3. "Zombie Detection" - during the beta, you are disconnected from all
    networks if you don't login to the IRCCloud website for more than 4 days.
    In future, pro accounts will not have this limitation.
+
+
+### How are my passwords stored, are they secure?
+
+1. Your IRCCloud account password is stored as a salted hash, and so is very safe (we can't read or discover it)
+2. Your nickserv passwords, if stored, are currently stored as plaintext, since we need to transmit them in the clear to irc servers (since that's how the irc protocol works in this case)
+
+
    
