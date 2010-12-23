@@ -33,9 +33,10 @@ Yes.
 
 ### How can I get notifications/alerts when someone says my name or triggers a highlight?
 
+* If you are using the Chrome browser, we support chrome desktop notifications
+* In future we'll also support firefox desktop notifications, once released
 * If you're running in Fluid, you can use the growl script from here: http://userscripts.org/tags/irccloud
 * In future we plan to offer a small notifier app, like the gmail checker/notifier app.
-* We may also support Chrome desktop notifications, or something similar.
 
 
 ### How can I read more history/backlog?
@@ -69,7 +70,7 @@ Not really yet.. in the meantime, look at https://irccloud.com/chat/stream and a
 
 ### What technologies does IRCCloud use?
 
-The backend is written in Erlang and PostgreSQL, the frontend is all HTML5. :)
+The backend is written in Erlang and PostgreSQL, the frontend is all HTML5 with websockets.
 
 
 ### Why was I disconnected/reconnected from my IRC server?
