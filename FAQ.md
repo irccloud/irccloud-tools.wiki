@@ -62,6 +62,9 @@ Not yet, we're working on it.
 We plan to build/document the API, so in future import scripts should be
 possible.
 
+### Can I connect to irccloud with my normal IRC client, like a typical bouncer?
+
+Nope, this isn't supported right now. Maybe in future; we are focussing on building a great web interface first.
 
 ### Any API docs?
 
