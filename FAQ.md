@@ -85,8 +85,8 @@ One of the following reasons:
 2. Transient network problems outside our control, or problems with the IRC
    network you were using.
 3. "Zombie Detection" - during the beta, you are disconnected from all
-   networks if you don't login to the IRCCloud website for more than 4 days.
-   In future, pro accounts will not have this limitation.
+   networks if you don't login to the IRCCloud website for a few days.
+   If you subscribe, we keep you connected forever, regardless.
 
 
 ### How are my passwords stored, are they secure?
