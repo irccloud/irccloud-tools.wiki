@@ -6,6 +6,9 @@ Copied from [its original gist](https://gist.github.com/631156).
 We've tested in modern versions of Firefox, Chrome and Safari. It currently
 doesn't work in IE and has problems with Opera. We plan to improve browser support in future.
 
+### Is there a mobile version?
+
+Not yet but it's high on the wish list. The web app might load in your mobile browser, but we're not done any specific small screen/minimal resources optimisations yet. (iPad tip: two-finger scrolling works)
 
 ### Does IRCCloud act as a BNC/bouncer and stay connected when I go offline?
 
