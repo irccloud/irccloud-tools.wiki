@@ -1,5 +1,6 @@
-Copied from [its original gist](https://gist.github.com/631156).
+### How much does it cost?
 
+Prices are listed here: https://irccloud.com/#?/upgrade It's free to connect to other networks during the beta, but on a free account you'll be disconnected if you don't load the website every 2 days. 
 
 ### Which browsers does it work in?
 
