@@ -1,8 +1,8 @@
 # Welcome to the irccloud-tools wiki!
 
-* FAQ: https://irccloud.com/faq
-submit any suggested FAQ entries in #feedback, thanks.
-* API, extension and theme discussion happens in #themes
+* General FAQ: https://irccloud.com/faq
+submit any suggested FAQ entries in <a href="irc://irc.irccloud.com/#feedback">#feedback</a>, thanks.
+* API, extension and theme discussion happens in <a href="irc://irc.irccloud.com/#themes">#themes</a>
 
 ## Official API Docs
 
