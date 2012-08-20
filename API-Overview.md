@@ -2,6 +2,11 @@
 
 The IRCCloud API consists of a stream of JSON messages and a series of RPC methods. The API is accessible via Secure WebSocket (preferred) or HTTPS. Insecure access isn't supported.
 
+## Important note
+This API applies only to the upcoming release of IRCCloud (alpha). If you need an alpha account, please ask in #themes
+
+The API is still in flux and not officially supported. Methods, responses, and message formats are liable to change at any time. Feel free to ask questions though.
+
 ## <a name="authentication" href="#authentication">#</a> Authentication
 
 The first thing a client will need to do to use the API is authenticate. This is done by making an HTTPS POST request to the <code>[[login|API RPC Reference#wiki-unauth-post-login]]</code> endpoint with `email` and `password` parameters to acquire a session key.
