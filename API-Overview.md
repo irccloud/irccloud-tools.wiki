@@ -62,11 +62,18 @@ A connection's status indicates where it is in the lifecycle of disconnected, co
 ### <a name="backlog-buffer" href="#backlog-buffer">#</a> Buffers
 Within each connection block there'll be a <code>[[makebuffer|API Stream Message Reference#wiki-makebuffer]]</code> message for each of the connection's buffers providing the `bid`, `buffer_type` and `name` for each. This is followed by a list of events with `eid` values for that buffer. This is limited on the server.
 
+For the console buffer, the `name` will be `*` and should never be displayed. Use the connection name for display instead.
+
 If a buffer is listed as `deferred` then no events will be in the initial stream and must be requested via an HTTPS GET to the <code>[[backlog|API RPC Reference#wiki-get-backlog]]</code> API method when that buffer is selected. Clients should then set the buffer's `deferred` value to `false`.
 
 For non deferred buffers, a client can determine whether more backlog can be loaded by comparing the earliest message `eid` with the `min_eid` value given in <code>[[makebuffer|API Stream Message Reference#wiki-makebuffer]]</code>.
 
-For the console buffer, the `name` will be `*` and should never be displayed. Use the connection name for display instead.
+### <a name="archive" href="#archive">#</a> Archiving
+Channel and conversation buffers can be archived. This means they're hidden in the buffer list, under an expandable heading. This allows people to keep their log history around without cluttering up the UI too much.
+
+Conversations that haven't had any activity in them in a while will automatically archive, and when new messages come in they'll unarchive again.
+
+Archived buffers will always be marked as `deferred: true`
 
 ### <a name="backlog-channel" href="#backlog-channel">#</a> Channel init
 For each channel a user is currently joined to, the backlog will contain a <code>[[channel_init|API Stream Message Reference#wiki-channel_init]]</code> message. This provides the channel `members` list, `topic`, `mode` and a creation date `timestamp`.
@@ -96,11 +103,3 @@ When `last_seen_eid` is set via <code>[[heartbeat_echo|API Stream Message Refere
 Users are able to specify an `ignores` list (indicated by <code>[[makeserver|API Stream Message Reference#wiki-makeserver]]</code>). Any events that come from a user in the ignore list should NOT result in a `last_seen_eid` update, nor trigger a notification, nor cause a buffer to be marked as unread.
 
 Ignore masks are of the form `<nick>!<user>@<host>` and each value may contain the wildcard * symbol. A JavaScript reference implementation and tests for ignore mask parsing are available.
-
-
-### <a name="archive" href="#archive">#</a> Archiving
-Channel and conversation buffers can be archived. This means they're hidden in the buffer list, under an expandable heading. This allows people to keep their log history around without cluttering up the UI too much.
-
-Conversations that haven't had any activity in them in a while will automatically archive, and when new messages come in they'll unarchive again.
-
-Archived buffers will also be marked as `deferred` which means the initial backlog won't contain any of their logs. A client will need to use the `backlog` call to fetch logs when the buffer is selected.
