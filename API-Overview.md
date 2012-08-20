@@ -100,3 +100,7 @@ Ignore masks are of the form `<nick>!<user>@<host>` and each value may contain t
 
 ### <a name="archive" href="#archive">#</a> Archiving
 Channel and conversation buffers can be archived. This means they're hidden in the buffer list, under an expandable heading. This allows people to keep their log history around without cluttering up the UI too much.
+
+Conversations that haven't had any activity in them in a while will automatically archive, and when new messages come in they'll unarchive again.
+
+Archived buffers will also be marked as `deferred` which means the initial backlog won't contain any of their logs. A client will need to use the `backlog` call to fetch logs when the buffer is selected.
