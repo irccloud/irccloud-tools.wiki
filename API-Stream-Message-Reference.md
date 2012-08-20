@@ -2,6 +2,8 @@
 
 Messages are JSON objects.
 
+The messages listed here are the bare minimum needed to control application state. There are many more not listed that are for logging purposes only. Templating guidance should appear here eventually.
+
 ## <a name="_common" href="#_common">#</a> Common message attributes
 * `type` - (str) message type. message handlers should switch on this value
 * `cid`  - (int) connection id (globally unique across all users)
