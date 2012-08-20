@@ -1,5 +1,9 @@
 # Welcome to the irccloud-tools wiki!
 
+* FAQ: https://irccloud.com/faq
+submit any suggested FAQ entries in #feedback, thanks.
+* API, extension and theme discussion happens in #themes
+
 ## API Docs
 
 * [[Overview|API Overview]]
@@ -8,7 +12,5 @@
 
 ## Old stuff
 
-* [[Frequently Asked Questions|FAQ]]
-* Userscripts: there are a few userscripts for various browsers at [[http://userscripts.org/tags/irccloud]]
 * Looking for [[bookmarklets|Bookmarklets]]?
 * [[Themes]] (chrome extensions)
