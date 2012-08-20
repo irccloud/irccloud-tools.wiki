@@ -1,6 +1,12 @@
 # Welcome to the irccloud-tools wiki!
 
-Please edit and add useful code and links and stuff.
+## API Docs
+
+* [[Overview|API Overview]]
+* [[Stream Message Reference|API Stream Message Reference]]
+* [[RPC Reference|API RPC Reference]]
+
+## Old stuff
 
 * [[Frequently Asked Questions|FAQ]]
 * Userscripts: there are a few userscripts for various browsers at [[http://userscripts.org/tags/irccloud]]
