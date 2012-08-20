@@ -6,7 +6,7 @@ submit any suggested FAQ entries in <a href="irc://irc.irccloud.com/#feedback">#
 
 ## Official API Docs
 
-The API is still in flux. Methods, responses, and message formats are liable to change at any time.
+The API is still in flux and not officially supported. Methods, responses, and message formats are liable to change at any time. Feel free to ask questions though.
 
 * [[Overview|API Overview]]
 * [[Stream Message Reference|API Stream Message Reference]]
