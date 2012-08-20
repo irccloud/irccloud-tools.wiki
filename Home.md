@@ -14,5 +14,14 @@ The API is still in flux. Methods, responses, and message formats are liable to 
 
 ## Other stuff
 
-* Use contributed [[bookmarklets|Bookmarklets]]?
+* [[Bookmarklets]]
 * [[Themes]] (chrome extensions)
+* https://chrome.google.com/webstore/search/irccloud
+* https://addons.mozilla.org/firefox/search/?q=irccloud
+* http://ww.userstyles.org/styles/browse/all/irccloud
+* https://userscripts.org/tags/irccloud
+* https://github.com/search?q=irccloud
+
+## Assets
+
+* https://irccloud.com/static/128x128.png
