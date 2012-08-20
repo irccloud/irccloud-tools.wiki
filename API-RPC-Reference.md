@@ -323,115 +323,153 @@ Note: The values are mostly the same as <a href="#post-add-server">`add-server`<
 TODO examples
 
 ## <a name="post-add-default-server" href="#post-add-default-server">#</a> `add-default-server` POST
-TODO
+Add the default server connection, only `nickname` and `realname` and needed for this call, the other details are provided by the server. On success, the stream will start receiving messages for the connection, starting with a <code>[[makeserver|API Stream Message Reference#wiki-makeserver]]</code> message.
 
 * `nickname` - (str) nickname
 * `realname` - (str) real name
 
+TODO examples
+
 ## <a name="post-change-password" href="#post-change-password">#</a> `change-password` POST
-TODO
+Change an account password.
 
 * `oldpassword` - (str) current password. needed for extra security
 * `newpassword` - (str) desired new password
 
+TODO examples
+
 ## <a name="post-send-invite" href="#post-send-invite">#</a> `send-invite` POST
-TODO
+Send an invite to one or more email addresses.
 
 * `emails` - (str) list of email addresses to invite delimited by any white space or comma
 
+TODO examples
+
 ## <a name="post-ignore" href="#post-ignore">#</a> `ignore` POST
-TODO
+Add a usermask to the [[ignore list|API Overview#wiki-ignore]] for a connection.
 
 * `cid` - (int) connection id
 * `mask` - (str) usermask to ignore
 
+TODO examples
+
 ## <a name="post-unignore" href="#post-unignore">#</a> `unignore` POST
-TODO
+Remove a usermask from the [[ignore list|API Overview#wiki-ignore]] for a connection.
 
 * `cid` - (int) connection id
 * `mask` - (str) usermask to unignore
 
+TODO examples
+
 ## <a name="post-set-ignores" href="#post-set-ignores">#</a> `set-ignores` POST
-TODO
+Replace the [[ignore list|API Overview#wiki-ignore]] for a connection.
 
 * `cid` - (int) connection id
 * `ignores` - (str JSON) list of usermasks
 
+TODO examples
+
 ## <a name="post-nick" href="#post-nick">#</a> `nick` POST
-TODO
+Change nick on a connection.
 
 * `cid` - (int) connection id
 * `nick` -  (str) desired nickname
 
+TODO examples
+
 ## <a name="post-delete-connection" href="#post-delete-connection">#</a> `delete-connection` POST
-TODO
+Remove a connection permanently.
 
 * `cid` - (int) connection id
 
+TODO examples
+
 ## <a name="post-disconnect" href="#post-disconnect">#</a> `disconnect` POST
-TODO
+Disconnect a connection.
 
 * `cid` - (int) connection id
 * `msg` - (str) quit message
 
+TODO examples
+
 ## <a name="post-reconnect" href="#post-reconnect">#</a> `reconnect` POST
-TODO
+Reconnect a connection.
 
 * `cid` - (int) connection id
+
+TODO examples
 
 ## <a name="post-ns-help-register" href="#post-ns-help-register">#</a> `ns-help-register` POST
-TODO
+Request NickServ help pages. (the NickServ bot will respond with a series of <code>[[notice|API Stream Message Reference#wiki-notice]]</code> messages if available).
 
 * `cid` - (int) connection id
 
+TODO examples
+
 ## <a name="post-set-nspass" href="#post-set-nspass">#</a> `set-nspass` POST
-TODO
+Set NickServ password for a connection.
 
 * `cid` - (int) connection id
 * `nspass` - (str) nickserv password
 
+TODO examples
+
 ## <a name="post-join" href="#post-join">#</a> `join` POST
-TODO
+Join a channel (with an optional key).
 
 * `cid` - (int) connection id
 * `channel` - (str) channel name
 * `key` - (str) [optional] channel key
 
+TODO examples
+
 ## <a name="post-part" href="#post-part">#</a> `part` POST
-TODO
+Leave a channel (with an optional message).
 
 * `cid` - (int) connection id
 * `channel` - (str) channel name
 * `msg` - (str) part message
 
+TODO examples
+
 ## <a name="post-topic" href="#post-topic">#</a> `topic` POST
-TODO
+Update a channel topic.
 
 * `cid` - (int) connection id
 * `channel` - (str) channel name
 * `topic` - (str) topic text
 
+TODO examples
+
 ## <a name="post-unarchive-buffer" href="#post-unarchive-buffer">#</a> `unarchive-buffer` POST
-TODO
+[[Unarchive|API Overview#wiki-ignore]] a buffer.
 
 * `cid` - (int) connection id
 * `id` - (int) buffer id
+
+TODO examples
 
 ## <a name="post-archive-buffer" href="#post-archive-buffer">#</a> `archive-buffer` POST
-TODO
+[[Archive|API Overview#wiki-ignore]] a buffer.
 
 * `cid` - (int) connection id
 * `id` - (int) buffer id
+
+TODO examples
 
 ## <a name="post-delete-buffer" href="#post-delete-buffer">#</a> `delete-buffer` POST
-TODO
+Remove a buffer permanently.
 
 * `cid` - (int) connection id
 * `id` - (int) buffer id
 
+TODO examples
+
 ## <a name="post-whois" href="#post-whois">#</a> `whois` POST
-TODO
+Request whois information for a nick. This will result in a <code>[[whois_response|API Stream Message Reference#wiki-whois_response]]</code> message.
 
 * `cid` - (int) connection id
 * `nick` - (str) nickname to query
 * `server` - (str) [optional] if the ircserver for this nick is know, provide it for more detailed results
+
+TODO examples
