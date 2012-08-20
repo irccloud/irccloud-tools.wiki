@@ -1,4 +1,4 @@
-# Welcome to the irccloud-tools wiki!
+Tools, hacks and docs for irccloud.com
 
 * General FAQ: https://irccloud.com/faq
 submit any suggested FAQ entries in <a href="irc://irc.irccloud.com/#feedback">#feedback</a>, thanks.
