@@ -100,6 +100,6 @@ Additionally messages with a `self` value of `true` shouldn't mark a buffer as u
 When `last_seen_eid` is set via <code>[[heartbeat_echo|API Stream Message Reference#wiki-heartbeat_echo]]</code>, a client must make sure to count all "important" events between the new last seen value and the end, before appropriately marking the buffer as read or unread.
 
 ### <a name="ignore" href="#ignore">#</a> Ignore
-Users are able to specify an `ignores` list (indicated by <code>[[makeserver|API Stream Message Reference#wiki-makeserver]]</code>). Any events that come from a user in the ignore list should NOT result in a `last_seen_eid` update, nor trigger a notification, nor cause a buffer to be marked as unread.
+Users are able to specify an `ignores` list (indicated by <code>[[makeserver|API Stream Message Reference#wiki-makeserver]]</code>). This applies only to <code>[[buffer_msg|API Stream Message Reference#wiki-buffer_msg]]</code>, <code>[[buffer_me_msg|API Stream Message Reference#wiki-buffer_me_msg]]</code>, <code>[[notice|API Stream Message Reference#wiki-notice]]</code> and <code>[[channel_invite|API Stream Message Reference#wiki-channel_invite]]</code> events. Any of these events that come from a user in the ignore list should NOT result in a `last_seen_eid` update, nor trigger a notification, nor cause a buffer to be marked as unread.
 
 Ignore masks are of the form `<nick>!<user>@<host>` and each value may contain the wildcard * symbol. A JavaScript reference implementation and tests for ignore mask parsing are available.
