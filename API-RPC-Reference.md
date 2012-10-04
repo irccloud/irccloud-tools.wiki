@@ -1,10 +1,10 @@
 [[Overview|API Overview]] • [[Stream Message Reference|API Stream Message Reference]]
 
 ## RPC Calls
-API RPC calls take the form of an API **method** and a JSON encoded **payload** object.
+API RPC calls take the form of an API **method** and a **payload** object.
 
 ### WebSocket
-For authenticated POST requests only, if you're using the WebSocket stream endpoint, send the JSON payload along the same socket, with the method encoded in the payload object as the `_method` value.
+For authenticated POST requests only, if you're using the WebSocket stream endpoint, send the payload encoded as JSON along the same socket, with the method encoded in the payload object as the `_method` value.
 
 You should also send a request id as the `_reqid` value so you can handle the response when it arrives. This should be unique per socket session and can be any string that will be returned as the `_reqid` value in the response object. It's easiest to just generate an auto incrementing integer from your application.
 
@@ -12,6 +12,8 @@ You should also send a request id as the `_reqid` value so you can handle the re
 If you're just using HTTPS, each API method has its own endpoint:
 
 `https://alpha.irccloud.com/chat/<api_method>`
+
+Send the payload as `application/x-www-form-urlencoded` key value pairs.
 
 There's no need for `_reqid` or `_method` payload values for API calls made over HTTPS.
 
