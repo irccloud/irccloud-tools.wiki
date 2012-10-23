@@ -3,7 +3,7 @@
 The IRCCloud API consists of a stream of JSON messages and a series of RPC methods. The API is accessible via Secure WebSocket (preferred) or HTTPS. Insecure access isn't supported.
 
 ## Important note
-This API applies only to the upcoming release of IRCCloud (alpha). If you need an alpha account, please ask in #themes
+This API applies only to the upcoming release of IRCCloud (alpha). If you need an alpha account, please ask in #alpha
 
 The API is still in flux and not officially supported. Methods, responses, and message formats are liable to change at any time. Feel free to ask questions though.
 
