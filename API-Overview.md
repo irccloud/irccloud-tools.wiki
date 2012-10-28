@@ -102,4 +102,10 @@ When `last_seen_eid` is set via <code>[[heartbeat_echo|API Stream Message Refere
 ### <a name="ignore" href="#ignore">#</a> Ignore
 Users are able to specify an `ignores` list (indicated by <code>[[makeserver|API Stream Message Reference#wiki-makeserver]]</code>). This applies only to <code>[[buffer_msg|API Stream Message Reference#wiki-buffer_msg]]</code>, <code>[[buffer_me_msg|API Stream Message Reference#wiki-buffer_me_msg]]</code>, <code>[[notice|API Stream Message Reference#wiki-notice]]</code> and <code>[[channel_invite|API Stream Message Reference#wiki-channel_invite]]</code> events. Any of these events that come from a user in the ignore list should NOT result in a `last_seen_eid` update, nor trigger a notification, nor cause a buffer to be marked as unread.
 
-Ignore masks are of the form `<nick>!<user>@<host>` and each value may contain the wildcard * symbol. A JavaScript reference implementation and tests for ignore mask parsing are available.
+Ignore masks are of the form `<nick>!<user>@<host>` and each value may contain the wildcard * symbol.
+
+Parsing reference implementation:
+
+* <a href="https://alpha.irccloud.com/static/js/app/ignore.js">Javascript</a>
+* <a href="https://alpha.irccloud.com/test/ignore">Tests</a>
+* <a href="https://alpha.irccloud.com/static/js/test/ignoretest.js">Test code</a>
