@@ -44,8 +44,11 @@ The authenticated user's name, account details, settings and preferences. You'll
 * `prefs` - (JSON str to parse) various UI specific display settings:
     * `channel-hiddenMembers` - (obj map bid => bool) should we hide the members list for a channel by default? (only if UI relevant)
     * `channel-disableTrackUnread` - (obj map bid => bool) should we mark a channel as unread in the message list?
+    * `buffer-disableTrackUnread` - (obj map bid => bool) should we mark a buffer as unread in the message list?
     * `channel-hideJoinPart` - (obj map bid => bool) should we hide join/part events in a channel completely?
+    * `buffer-hideJoinPart` - (obj map bid => bool) should we hide join/part events in a buffer completely?
     * `channel-inlineimages` - (obj map bid => bool) should we allow inline images to render in this channel? (only if feature is enabled)
+    * `buffer-inlineimages` - (obj map bid => bool) should we allow inline images to render in this buffer? (only if feature is enabled)
     * `hideInviteBadge` - (bool) should we show how many invites they have left alongside the link to send invites?
     * `time-24hr` - (bool) should we use a 24 hour clock for timestamps?
     * `time-seconds` - (bool) should we display timestamps with seconds?
