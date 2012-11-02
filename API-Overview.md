@@ -91,9 +91,10 @@ Buffers can received many different message types, and only some should mark the
 
 * <code>[[buffer_msg|API Stream Message Reference#wiki-buffer_msg]]</code>
 * <code>[[buffer_me_msg|API Stream Message Reference#wiki-buffer_me_msg]]</code>
-* <code>[[notice|API Stream Message Reference#wiki-notice]]</code> (NOT important if the buffer is of type `console` and the message has a `server` value that isn't undefined)
+* <code>[[notice|API Stream Message Reference#wiki-notice]]</code> (NOT important if the buffer is of type `console` and the message has a `to_chan` value of `true` or a `server` value that isn't undefined)
 * <code>[[channel_invite|API Stream Message Reference#wiki-channel_invite]]</code>
 * <code>[[callerid|API Stream Message Reference#wiki-callerid]]</code>
+* <code>[[wallops|API Stream Message Reference#wiki-wallops]]</code>
 
 Additionally messages with a `self` value of `true` shouldn't mark a buffer as unread
 
@@ -109,3 +110,9 @@ Parsing reference implementation:
 * <a href="https://alpha.irccloud.com/static/js/app/ignore.js">Javascript</a>
 * <a href="https://alpha.irccloud.com/test/ignore">Tests</a>
 * <a href="https://alpha.irccloud.com/static/js/test/ignoretest.js">Test code</a>
+
+## <a name="reconnecting" href="#reconnecting">#</a> Reconnecting the stream
+
+If the stream disconnects during an active session, clients should reconnect. This will result in the backlog being fetched again. You should parse and read all makeserver and makebuffer messages and compare their properties (e.g. connected, joined, archived) with your stored state. Remove any buffers or servers that are no longer present in the backlog, in case they were deleted while the stream was disconnected.
+
+To save on bandwidth and server load, pass a since_id parameter of the last eid received (they are always sequential) to the stream endpoint when you reconnect. e.g. `wss://alpha.irccloud.com/?since_id=12345` This will effect the number of messages returned in the backlog. Always parse and process all backlog messages, but ignore any with an eid that has already been seen for a buffer.
