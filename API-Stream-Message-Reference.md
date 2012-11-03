@@ -472,7 +472,7 @@ A user changed their nick. In an initialized channel context, update their nick 
 * `nick` - (str) convenience alias for user's old nick
 
 ## <a name="you_nickchange" href="#you_nickchange">#</a> `you_nickchange`
-The authenticated user changed their nick. Update their nick for the whole connection. In an initialized channel context, update their nick in the member list.
+The authenticated user changed their nick. Outside of the initial backlog context, update their nick for the whole connection and update their nick in the member list.
 
 Message values same as <a href="#nickchange">`nickchange`</a>
 
