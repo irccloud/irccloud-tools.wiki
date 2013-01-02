@@ -109,7 +109,8 @@ Information for a connection buffer
     * `channel`
     * `conversation`
 * `name` - (str) buffer name
-* `deferred` - (bool) when true, no events will be included in the backlog, and must be fetched via a <code>[[backlog|API RPC Reference#wiki-get-backlog]]</code> API call
+* `deferred` - (bool) when true, no events will be included in the backlog, and must only be fetched via a <code>[[backlog|API RPC Reference#wiki-get-backlog]]</code> API call when needed.
+* `timeout` - (bool) this is a special case of `deferred` that indicates the server timed out fetching backlog for this buffer. This can lead to hidden highlights in joined channels and conversations. Clients should fetch the <code>[[backlog|API RPC Reference#wiki-get-backlog]]</code> immediately.
 * `archived` - (bool) when true, this buffer should be display less prominently in the buffer list.
 * `min_eid` - (int eid) earliest event id available on the server
 * `created` - (int UNIX timestamp in microseconds) buffer creation date
