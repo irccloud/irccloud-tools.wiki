@@ -440,7 +440,6 @@ A channel member quit. In an initialized channel context, remove them from the m
 
 * `cid` - (int) connection id
 * `bid` - (int) buffer id
-* `chan` - (str) target buffer name
 * `eid` - (int) event id
 * `nick` - (str) member nickname
 * `msg` - (str) quit message
