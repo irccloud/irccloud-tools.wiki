@@ -11,7 +11,7 @@ You should also send a request id as the `_reqid` value so you can handle the re
 ### HTTPS
 If you're just using HTTPS, each API method has its own endpoint:
 
-`https://alpha.irccloud.com/chat/<api_method>`
+`https://www.irccloud.com/chat/<api_method>`
 
 Send the payload as `application/x-www-form-urlencoded` key value pairs.
 
