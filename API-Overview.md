@@ -3,15 +3,13 @@
 The IRCCloud API consists of a stream of JSON messages and a series of RPC methods. The API is accessible via Secure WebSocket (preferred) or HTTPS. Insecure access isn't supported.
 
 ## Important note
-This API applies only to the upcoming release of IRCCloud (alpha). If you need an alpha account, please ask in #alpha
-
 The API is still in flux and not officially supported. Methods, responses, and message formats are liable to change at any time. Feel free to ask questions though.
 
 ## <a name="authentication" href="#authentication">#</a> Authentication
 
 The first thing a client will need to do to use the API is authenticate. This is done by making an HTTPS POST request to the <code>[[login|API RPC Reference#wiki-unauth-post-login]]</code> endpoint with `email` and `password` parameters to acquire a session key.
 
-`curl -d email=XXX -d password=XXX "https://alpha.irccloud.com/chat/login"`  
+`curl -d email=XXX -d password=XXX "https://www.irccloud.com/chat/login"`  
 `{"success":true,"session":"e07910a06a086c83ba41827aa00b26ed","uid":1}`
 
 Set this key as the `session` cookie value for all further requests.
@@ -19,10 +17,10 @@ Set this key as the `session` cookie value for all further requests.
 ## <a name="stream-endpoints" href="#stream-endpoints">#</a> Stream endpoints
 
 ### WebSocket
-`wss://alpha.irccloud.com/`
+`wss://www.irccloud.com/`
 
 ### HTTPS
-`https://alpha.irccloud.com/chat/stream`
+`https://www.irccloud.com/chat/stream`
 
 ## <a name="terminology" href="#terminology">#</a> Terminology
 
@@ -107,12 +105,12 @@ Ignore masks are of the form `<nick>!<user>@<host>` and each value may contain t
 
 Parsing reference implementation:
 
-* <a href="https://alpha.irccloud.com/static/js/app/ignore.js">Javascript</a>
-* <a href="https://alpha.irccloud.com/test/ignore">Tests</a>
-* <a href="https://alpha.irccloud.com/static/js/test/ignoretest.js">Test code</a>
+* <a href="https://www.irccloud.com/static/js/app/ignore.js">Javascript</a>
+* <a href="https://www.irccloud.com/test/ignore">Tests</a>
+* <a href="https://www.irccloud.com/static/js/test/ignoretest.js">Test code</a>
 
 ## <a name="reconnecting" href="#reconnecting">#</a> Reconnecting the stream
 
 If the stream disconnects during an active session, clients should reconnect. This will result in the backlog being fetched again. You should parse and read all makeserver and makebuffer messages and compare their properties (e.g. connected, joined, archived) with your stored state. Remove any buffers or servers that are no longer present in the backlog, in case they were deleted while the stream was disconnected.
 
-To save on bandwidth and server load, pass a since_id parameter of the last eid received (they are always sequential) to the stream endpoint when you reconnect. e.g. `wss://alpha.irccloud.com/?since_id=12345` This will effect the number of messages returned in the backlog. Always parse and process all backlog messages, but ignore any with an eid that has already been seen for a buffer.
+To save on bandwidth and server load, pass a since_id parameter of the last eid received (they are always sequential) to the stream endpoint when you reconnect. e.g. `wss://www.irccloud.com/?since_id=12345` This will effect the number of messages returned in the backlog. Always parse and process all backlog messages, but ignore any with an eid that has already been seen for a buffer.
