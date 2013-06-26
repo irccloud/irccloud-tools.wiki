@@ -32,7 +32,7 @@ An UNAUTH POST with an authenticated cookie included:
 400 {"success":false, "message":"already_signed_in"}
 ```
 
-An authenticated POST or stream request for a user who's process isn't running:
+An authenticated POST or stream request for a user whose process isn't running:
 ```
 503 {"success":false, "message":"temp_unavailable"}
 ```
