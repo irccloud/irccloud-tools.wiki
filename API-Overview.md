@@ -17,7 +17,23 @@ Set this key as the `session` cookie value for all further requests.
 ## <a name="stream-endpoints" href="#stream-endpoints">#</a> Stream endpoints
 
 ### WebSocket
-`wss://www.irccloud.com/`
+`wss://www.irccloud.com/`  
+
+The following header must be present:  
+`Origin: https://www.irccloud.com`
+
+Example request:
+<pre>
+GET / HTTP/1.1
+Upgrade: WebSocket
+Connection: Upgrade
+User-Agent: [REDACTED]
+Cookie: session=[REDACTED]
+Sec-WebSocket-Key: [REDACTED]==
+Host: www.irccloud.com
+Origin: https://www.irccloud.com
+Sec-WebSocket-Version: 13
+</pre>
 
 ### HTTPS
 `https://www.irccloud.com/chat/stream`
