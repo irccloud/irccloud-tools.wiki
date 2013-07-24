@@ -6,9 +6,7 @@ submit any suggested FAQ entries in <a href="irc://irc.irccloud.com/#feedback">#
 
 ## Official API Docs
 
-This API applies only to the upcoming release of IRCCloud (alpha). If you need an alpha account, please ask in <a href="irc://irc.irccloud.com/#themes">#themes</a>
-
-The API is still in flux and not officially supported. Methods, responses, and message formats are liable to change at any time. Feel free to ask questions though.
+The API is still in flux and not officially supported. Methods, responses, and message formats are liable to change at any time. Feel free to ask questions and give feedback in <a href="irc://irc.irccloud.com/#themes">#themes</a>
 
 * [[Overview|API Overview]]
 * [[Stream Message Reference|API Stream Message Reference]]
