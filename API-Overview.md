@@ -38,6 +38,18 @@ Sec-WebSocket-Version: 13
 ### HTTPS
 `https://www.irccloud.com/chat/stream`
 
+No `Origin` header is needed for the HTTPS stream.
+
+Example request:
+<pre>
+GET / HTTP/1.1
+Connection: keep-alive
+Accept-Encoding: gzip,deflate,sdch
+User-Agent: [REDACTED]
+Cookie: session=[REDACTED]
+Host: www.irccloud.com
+</pre>
+
 ## <a name="terminology" href="#terminology">#</a> Terminology
 
 There are a few potentially ambiguous terms that we use in reference to the API that are worth defining in their normal sense.
