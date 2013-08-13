@@ -42,7 +42,7 @@ No `Origin` header is needed for the HTTPS stream.
 
 Example request:
 <pre>
-GET / HTTP/1.1
+GET /chat/stream HTTP/1.1
 Connection: keep-alive
 Accept-Encoding: gzip,deflate,sdch
 User-Agent: [REDACTED]
