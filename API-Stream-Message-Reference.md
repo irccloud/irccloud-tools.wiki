@@ -163,7 +163,6 @@ Current status of a connection
 * `connected_ready`
 * `quitting`
 * `disconnected`
-* `pool_unavailable`
 * `waiting_to_retry`
 * `ip_retry`
 
@@ -563,12 +562,14 @@ Useful behavioural metadata about the IRC server for this connection. Store thes
 
 * `cid` - (int) connection id
 * `params` - (obj) key value metadata mapping
+* `usermodes` - (str) possible user channel mode values from the PREFIX param, in hierarchical order, e.g. "ohv". Used for prioritising the PREFIX object
 
 The values in the `params` map vary from server to server, and some are more common than others. Various UI decisions are affected by the values in the `params` map, some examples
 
 * `CHANTYPES` - (str) e.g. '#&' string list of all channel prefixes supported by this server. used for autolinking regex.
 * `TOPICLEN` - (int) maximum allowed length for topics. used in the topic change prompt
 * `NICKLEN` - (int) maximum allowed length for nicknames. used in the nick change prompt
+* `PREFIX` - (obj) e.g. {o: "@", h: "%", v: "+"} matches user channel mode letters to the corresponding prefix, as used in WHOIS, WHO and NAMES output, as well as for display when mode symbols are enabled.
 
 Examples of other ISUPPORT values can be found here:
 
