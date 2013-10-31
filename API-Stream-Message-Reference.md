@@ -308,14 +308,14 @@ The mode was changed in this channel. In an initialized channel context, update 
 ## <a name="channel_mode_is" href="#channel_mode_is">#</a> `channel_mode_is`
 A channel's reported mode. In an initialized channel context, update the mode.
 
-Message values same as <a href="#channel_mode_is">`channel_mode_is`</a>
+Message values same as <a href="#channel_mode">`channel_mode`</a>
 
 ## <a name="user_channel_mode" href="#user_channel_mode">#</a> `user_channel_mode`
 A users's channel mode was changed. In an initialized channel context, update the user's mode in the memberlist
 
-Message values same as <a href="#channel_mode_is">`channel_mode_is`</a> with the following additions
+Message values same as <a href="#channel_mode">`channel_mode`</a> with the following additions
 
-* `nick` - (str) member's nuck
+* `nick` - (str) member's nick
 * `target_ident_prefix` - (str) if the member has been ident verified this will be `~` otherwise blank.
 * `target_name` - (str) member's username
 * `target_host` - (str) member's origin host
