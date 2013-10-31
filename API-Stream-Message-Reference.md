@@ -389,7 +389,7 @@ Someone joined a channel. In an initialized channel context, add them to the mem
 * `from_host` - (str) member origin host
 * `hostmask` - (str) full member usermask: `<ident_prefix><from_name>@<from_host>`
 
-## <a name="you_joined_channel" href="#joined_channel">#</a> `joined_channel`
+## <a name="you_joined_channel" href="#you_joined_channel">#</a> `you_joined_channel`
 The authenticated user joined a channel. This is for logging purposes only. Rely on <a href="#channel_init">`channel_init`</a> to activate the channel.
 
 Message values same as <a href="#joined_channel">`joined_channel`</a>
