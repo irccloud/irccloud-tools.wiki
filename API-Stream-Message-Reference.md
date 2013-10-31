@@ -132,7 +132,7 @@ Information for a joined channel
     * `away` - (bool) is the member away?
     * `ident_prefix`, `user`, `userhost`, `usermask` - (str) member usermask details
 * `mode` - (str) channel mode string
-* `ops` - (obj) parametric arrays of objects with `mode` and `param` values required to build the mode string. this form is also used for <a href="#channel_mode">`channel_mode`</a> and <a href="#channel_mode_is">`channel_mode_is`</a> messages
+* `ops` - (obj) parametric arrays of objects with `mode` and `param` values required to build the mode string. this form is also used for <a href="#channel_mode">`channel_mode`</a>, <a href="#channel_mode_is">`channel_mode_is`</a> and <a href="#user_channel_mode">`user_channel_mode`</a> messages
     * `add` - (array of obj {"mode":<mode_letter>, "param":<mode_value>})
     * `remove` - same as `add`
 * `topic` (obj)
