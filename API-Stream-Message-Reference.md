@@ -154,6 +154,7 @@ Information for a joined channel
     * `public`
     * `private`
     * `secret`
+* `url` - (str) channel url
 
 ## <a name="status_changed" href="#status_changed">#</a> `status_changed`
 Current status of a connection
