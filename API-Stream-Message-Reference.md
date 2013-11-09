@@ -215,7 +215,7 @@ Current PING lag between the server and an IRC network
 ## <a name="heartbeat_echo" href="#heartbeat_echo">#</a> `heartbeat_echo`
 Sent to all stream clients when a <code>[[heartbeat|API RPC Reference#wiki-post-heartbeat]]</code> API call is received.
 
-* `seenEids` - (str JSON map cid => bid => eid) maximum seen eid for a buffer. ignore any eids lower than the client's local value.
+* `seenEids` - (str JSON map cid => bid => eid) maximum seen eid for a buffer. use this to keep the `last_seen_eid` value from <a href="#makebuffer">`makebuffer`</a> in sync. ignore any eids lower than the client's local value.
 
 ## <a name="buffer_msg" href="#buffer_msg">#</a> `buffer_msg`
 Regular chat message in a buffer
