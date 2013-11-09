@@ -31,9 +31,9 @@ The authenticated user's name, account details, settings and preferences. You'll
 * `email` - (str) email address
 * `verified` - (bool) have they verified their email address?
 * `last_selected_bid` - (int) last buffer they had open. this should be the first buffer to select on session restore
-* `limits_name` - (str free|bronze|silver|gold) keyword for their subscription plan
+* `limits_name` - (str free|trial|unlimited) keyword for their subscription plan
 * `limits` - (obj) subscription plan details:
-    * `networks` - (int) soft limit for number of external connections they can make
+    * `networks` - (int) limit for number of external connections they can make
     * `passworded_servers` - (bool) can they connected to passworded networks?
     * `zombiehours` - (int) how long after they close their last session before they get disconnected
     * `download_logs` - (bool) (unused) can they download logs?
