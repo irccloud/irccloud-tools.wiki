@@ -63,7 +63,16 @@ How many invites a user has remaining
 * `num_invites` - (int) invite count
 
 ## <a name="oob_include" href="#oob_include">#</a> `oob_include`
-* `url` - (str) URL to fetch the backlog from. Has a short expiry and should be fetched immediately.
+* `url` - (str) URL to fetch the backlog from. Has a short expiry and should be fetched immediately. The stream will close when it expires.
+* `timeout` - (int) expiry time in ms
+
+## <a name="oob_timeout" href="#oob_timeout">#</a> `oob_timeout`
+Send when the <a href="#oob_include">`oob_include`</a> timeout is reached, before the stream is closed
+* `timeout` - (int) expiry time in ms
+
+## <a name="backlog_starts" href="#backlog_starts">#</a> `backlog_starts`
+Marks the start of the <a href="#oob_include">`oob_include`</a>.
+* `numbuffers` - (int) number of <a href="#makebuffer">`makebuffer`</a> messages in the backlog. Useful for starting a progress bar
 
 ## <a name="backlog_complete" href="#backlog_complete">#</a> `backlog_complete`
 Marks the end of the <a href="#oob_include">`oob_include`</a>.
