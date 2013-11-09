@@ -74,7 +74,7 @@ One of the first messages to process on the stream is <code>[[stat_user|API Stre
 ## <a name="backlog-processing" href="#backlog-processing">#</a> Processing the initial backlog
 
 ### <a name="backlog-oob" href="#backlog-oob">#</a> Out of band include
-On connecting to the stream, parse and process all messages until the <code>[[oob_include|API Stream Message Reference#wiki-oob_include]]</code> message (oob = out of band). At this point, clients may continue to parse new messages on the stream but *must not* process them until after parsing and processing all messages retrieved from the out of band `url` atrribute. This URL expires after a short timeout so should be requested immediately.
+On connecting to the stream, parse and process all messages until the <code>[[oob_include|API Stream Message Reference#wiki-oob_include]]</code> message (oob = out of band). At this point, clients may continue to parse new messages on the stream but *must not* process them until after fetching and processing all messages retrieved from the out of band `url` atrribute. This URL expires after a short timeout so should be requested immediately, check the `timeout` attribute (in ms).
 
 The purpose of this include is so the bulk of the backlog can be fetched with GZIP compression, so the appropriate `Accept-Encoding` should be sent. The URL provided in the <code>oob_include</code> message is only valid for a few seconds.
 
