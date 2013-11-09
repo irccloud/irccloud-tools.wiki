@@ -117,12 +117,35 @@ Buffers can received many different message types, and only some should mark the
 
 * <code>[[buffer_msg|API Stream Message Reference#wiki-buffer_msg]]</code>
 * <code>[[buffer_me_msg|API Stream Message Reference#wiki-buffer_me_msg]]</code>
-* <code>[[notice|API Stream Message Reference#wiki-notice]]</code> (NOT important if the buffer is of type `console` and the message has a `to_chan` value of `true` or a `server` value that isn't undefined)
+* <code>[[notice|API Stream Message Reference#wiki-notice]]</code>
 * <code>[[channel_invite|API Stream Message Reference#wiki-channel_invite]]</code>
 * <code>[[callerid|API Stream Message Reference#wiki-callerid]]</code>
 * <code>[[wallops|API Stream Message Reference#wiki-wallops]]</code>
 
-Additionally messages with a `self` value of `true` shouldn't mark a buffer as unread
+`notice` and `channel_invite` messages are NOT important if the `bid` is for a buffer of type `console` and the message has no `from` value, OR has a `to_chan` or `to_buffer` value of `true`
+
+Messages with a `self` value of `true` are never important
+
+```
+// Algorithm in javascript-ish pseudo code (for brevity)
+function isImportant (message) {
+    if (message.self) {
+        return false
+    }
+    var important = [buffer_msg, buffer_me_msg, notice, channel_invite, callerid, wallops];
+    if (message.type in important) {
+        if (message.type in [notice, channel_invite]) {
+            if (!message.from) {
+                return false
+            }
+            if (isConsoleBuffer(message.bid) && (message.to_chan || message.to_buffer)) {
+                return false;
+            }
+        }
+        return true
+    }
+}
+```
 
 When `last_seen_eid` is set via the `seenEids` value of <code>[[heartbeat_echo|API Stream Message Reference#wiki-heartbeat_echo]]</code>, a client must make sure to count all "important" events between the new last seen value and the end, before appropriately marking the buffer as read or unread.
 
