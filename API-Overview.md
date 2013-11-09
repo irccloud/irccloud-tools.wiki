@@ -130,19 +130,19 @@ Messages with a `self` value of `true` are never important
 // Algorithm in javascript-ish pseudo code (for brevity)
 function isImportant (message) {
     if (message.self) {
-        return false
+        return false;
     }
     var important = [buffer_msg, buffer_me_msg, notice, channel_invite, callerid, wallops];
     if (message.type in important) {
         if (message.type in [notice, channel_invite]) {
             if (!message.from) {
-                return false
+                return false;
             }
             if (isConsoleBuffer(message.bid) && (message.to_chan || message.to_buffer)) {
                 return false;
             }
         }
-        return true
+        return true;
     }
 }
 ```
