@@ -80,6 +80,8 @@ The purpose of this include is so the bulk of the backlog can be fetched with GZ
 
 The OOB messages contain the full connection and buffer lists, and a limited number of events for each buffer. It will be concluded by a <code>[[backlog_complete|API Stream Message Reference#wiki-backlog_complete]]</code> message (not to be confused with the connection specific <code>[[end_of_backlog|API Stream Message Reference#wiki-end_of_backlog]]</code>)
 
+Backlog may also be sent inline. In this case, you'll see an <code>[[oob_skipped|API Stream Message Reference#wiki-oob_skipped]]</code> message instead followed by the full backlog and <code>[[backlog_complete|API Stream Message Reference#wiki-backlog_complete]]</code>. No extra backlog needs to be fetched in this case. Clients should to handle both cases.
+
 ### <a name="backlog-connection" href="#backlog-connection">#</a> Connections
 The OOB include is divided into connection blocks, started by a <code>[[makeserver|API Stream Message Reference#wiki-makeserver]]</code> message that provides the `cid`, and connection details. and concluded by an <code>[[end_of_backlog|API Stream Message Reference#wiki-end_of_backlog]]</code> message.
 
@@ -162,6 +164,14 @@ Parsing reference implementation:
 
 ## <a name="reconnecting" href="#reconnecting">#</a> Reconnecting the stream
 
-If the stream disconnects during an active session, clients should reconnect. This will result in the backlog being fetched again. You should parse and read all makeserver and makebuffer messages and compare their properties (e.g. connected, joined, archived) with your stored state. Remove any buffers or servers that are no longer present in the backlog, in case they were deleted while the stream was disconnected.
+If the stream disconnects during an active session, clients should reconnect. This will result in the backlog being fetched again.
 
-To save on bandwidth and server load, pass a since_id parameter of the last eid received (they are always sequential) to the stream endpoint when you reconnect. e.g. `wss://www.irccloud.com/?since_id=12345` or `https://www.irccloud.com/chat/stream?since_id=12345` This will affect the number of messages returned in the backlog. Always parse and process all backlog messages, but ignore any with an eid that has already been seen for a buffer.
+How you process this backlog depends on the `resumed` flag in the code>[[header|API Stream Message Reference#wiki-header]]</code> message.
+
+If it's `true`, you can process them as normal messages for a connected stream.
+
+If it's false or not set, you need to parse and read all makeserver and makebuffer messages and compare their properties (e.g. connected, joined, archived) with your stored state. Remove any buffers or servers that are no longer present in the backlog, in case they were deleted while the stream was disconnected.
+
+To save on bandwidth and server load, pass a `since_id` parameter of the last eid received (they are always sequential) as well as a `streamid` parameter (sent in the <code>[[header|API Stream Message Reference#wiki-header]]</code> message) to the stream endpoint when you reconnect. e.g. `wss://www.irccloud.com/?since_id=12345&streamid=9876` or `https://www.irccloud.com/chat/stream?since_id=12345&streamid=9876` This will affect the number of messages returned in the backlog. Always parse and process all backlog messages, but ignore any with an eid that has already been seen for a buffer.
+
+For additional bandwidth saving, WebSocket connections should support the `x-webkit-deflate-frame` extension, <a href="http://www.ietf.org/mail-archive/web/hybi/current/msg09463.html">as currently implemented</a> in Google Chrome and Pywebsocket.

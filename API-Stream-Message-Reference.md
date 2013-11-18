@@ -17,6 +17,9 @@ Indicates the start of the stream. You can use the `time` value to determine any
 
 * `time` - (int UNIX timestamp in seconds) current server time
 * `idle_interval` - (int milliseconds) maximum time between messages
+* `streamid` - (str) unique identifier for this stream connection
+* `resumed` - (bool) whether the stream has been resumed or not
+* `accrued` - (int) number of messages in a resumed stream
 
 The stream is setup to keep messages flowing regularly. This is to avoid proxy servers from killing the stream, and also to let a client know that the server is still responsive. `idle_interval` gives you a maximum time between messages. A robust client will take this value, add some leeway (about 10 seconds is sensible) and restart the stream if it doesn't hear any messages in that time span. If no regular messages are due for delivery when this timeout is reached, the server will send an <a href="#idle">`idle`</a> message.
 
@@ -69,6 +72,9 @@ How many invites a user has remaining
 ## <a name="oob_timeout" href="#oob_timeout">#</a> `oob_timeout`
 Send when the <a href="#oob_include">`oob_include`</a> timeout is reached, before the stream is closed
 * `timeout` - (int) expiry time in ms
+
+## <a name="oob_skipped" href="#oob_skipped">#</a> `oob_skipped`
+Sent when the backlog is inlined instead of prepared out of band.
 
 ## <a name="backlog_starts" href="#backlog_starts">#</a> `backlog_starts`
 Marks the start of the <a href="#oob_include">`oob_include`</a>.
