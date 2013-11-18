@@ -74,27 +74,21 @@ A call that requires an active connection, with a cid for an unavailable connect
 
 
 ## <a name="get-plans" href="#get-plans">#</a> `plans` GET
-Get a mapping of subscription plans and limits, keyed on the plan name, e.g. `free`, `bronze`, `silver`, `gold`
+Get list mapping of subscription plans and currency
 
-Each plan has the following structure:
-
-* `btn` - (str) paypal button id (omitted for `free`)
-* `cost` - (int) unit price of plan (omitted for `free`)
-* `currency` - (str) currency for unit price (omitted for `free`)
-* `custom` - (str) paypal validation token (omitted for `free`)
-* `limits` - (obj)
-    * `name` - (str) plan name. corresponds to `limits_name` in the <code>[[stat_user|API Stream Message Reference#wiki-stat_user]]</code> message
-    * `soft` - (obj) soft limits. corresponds to `limits` in the <code>[[stat_user|API Stream Message Reference#wiki-stat_user]]</code> message
-        * `networks` - (int) soft limit for number of external connections they can make
-        * `passworded_servers` - (bool) can they connected to passworded networks?
-        * `zombiehours` - (int) how long after they close their last session before they get disconnected
-        * `download_logs` - (bool) (unused) can they download logs?
-        * `maxhistorydays` - (int) (unused) how many days of logs do we store
-    * `hard` - (obj same as `soft`) hard limits
+* `currency` - (str) currency for unit price
+* `org` - (obj) team plan
+    * `per_seat` (int) unit price per seat
+* `solo` - (obj) individual plan
+    * `amount` (int) unit price
+* `solo_paypal` - (obj) individual plan
+    * `cost` (int) unit price
+    * `btn` - (str) paypal button id (only if authed)
+    * `custom` - (str) paypal validation token (only if authed)
 
 ```
 -> GET /chat/plans
-<- {"bronze":{… plan …}, "silver":{… plan …}, …}
+<- {"currency":"usd", "org":{"per_seat":500}, "solo":{"amount":500}, "solo_paypal":{"cost":500,"btn":"ADLKJASD97978","custom":"8|10|1379061498|111da6c975ae5482f5e6c63b6dfbbb5a"}}
 ```
 
 ## <a name="get-backlog" href="#get-backlog">#</a> `backlog` GET
