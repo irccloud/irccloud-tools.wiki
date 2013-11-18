@@ -35,6 +35,8 @@ Origin: https://www.irccloud.com
 Sec-WebSocket-Version: 13
 </pre>
 
+To save on bandwidth, WebSocket connections should support the `x-webkit-deflate-frame` extension, <a href="http://www.ietf.org/mail-archive/web/hybi/current/msg09463.html">as currently implemented</a> in Google Chrome and Pywebsocket.
+
 ### HTTPS
 `https://www.irccloud.com/chat/stream`
 
@@ -175,8 +177,6 @@ If it's false or not set, you need to parse and read all makeserver and makebuff
 ### <a name="resuming" href="#resuming">#</a> Resuming
 
 To save on bandwidth and server load, pass a `since_id` parameter of the last eid received (they are always sequential) as well as a `streamid` parameter (sent in the <code>[[header|API Stream Message Reference#wiki-header]]</code> message) to the stream endpoint when you reconnect. e.g. `wss://www.irccloud.com/?since_id=12345&streamid=9876` or `https://www.irccloud.com/chat/stream?since_id=12345&streamid=9876` This will affect the number of messages returned in the backlog. Always parse and process all backlog messages, but ignore any with an eid that has already been seen for a buffer.
-
-For additional bandwidth saving, WebSocket connections should support the `x-webkit-deflate-frame` extension, <a href="http://www.ietf.org/mail-archive/web/hybi/current/msg09463.html">as currently implemented</a> in Google Chrome and Pywebsocket.
 
 ### <a name="idle" href="#idle">#</a> Idle timeout
 
