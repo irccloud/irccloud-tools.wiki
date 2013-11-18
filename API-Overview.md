@@ -166,7 +166,7 @@ Parsing reference implementation:
 
 If the stream disconnects during an active session, clients should reconnect. This will result in the backlog being fetched again.
 
-How you process this backlog depends on the `resumed` flag in the code>[[header|API Stream Message Reference#wiki-header]]</code> message.
+How you process this backlog depends on the `resumed` flag in the <code>[[header|API Stream Message Reference#wiki-header]]</code> message.
 
 If it's `true`, you can process them as normal messages for a connected stream.
 
