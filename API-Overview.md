@@ -172,6 +172,12 @@ If it's `true`, you can process them as normal messages for a connected stream.
 
 If it's false or not set, you need to parse and read all makeserver and makebuffer messages and compare their properties (e.g. connected, joined, archived) with your stored state. Remove any buffers or servers that are no longer present in the backlog, in case they were deleted while the stream was disconnected.
 
+### <a name="resuming" href="#resuming">#</a> Resuming
+
 To save on bandwidth and server load, pass a `since_id` parameter of the last eid received (they are always sequential) as well as a `streamid` parameter (sent in the <code>[[header|API Stream Message Reference#wiki-header]]</code> message) to the stream endpoint when you reconnect. e.g. `wss://www.irccloud.com/?since_id=12345&streamid=9876` or `https://www.irccloud.com/chat/stream?since_id=12345&streamid=9876` This will affect the number of messages returned in the backlog. Always parse and process all backlog messages, but ignore any with an eid that has already been seen for a buffer.
 
 For additional bandwidth saving, WebSocket connections should support the `x-webkit-deflate-frame` extension, <a href="http://www.ietf.org/mail-archive/web/hybi/current/msg09463.html">as currently implemented</a> in Google Chrome and Pywebsocket.
+
+### <a name="idle" href="#idle">#</a> Idle timeout
+
+You can expect to receive messages from the stream continually and regularly. If no regular messages are due for delivery after a timeout, the server will send an <a href="#idle">`idle`</a> message. We keep the stream active to avoid proxy servers from disconnecting, and also to let a client know that the server is still responsive. `idle_interval` gives you a maximum time between messages. A robust client will take this value, add some leeway (about 10 seconds is sensible) and restart the stream if it doesn't hear any messages in that time span.

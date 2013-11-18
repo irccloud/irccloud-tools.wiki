@@ -21,8 +21,6 @@ Indicates the start of the stream. You can use the `time` value to determine any
 * `resumed` - (bool) whether the stream has been resumed or not
 * `accrued` - (int) number of messages in a resumed stream
 
-The stream is setup to keep messages flowing regularly. This is to avoid proxy servers from killing the stream, and also to let a client know that the server is still responsive. `idle_interval` gives you a maximum time between messages. A robust client will take this value, add some leeway (about 10 seconds is sensible) and restart the stream if it doesn't hear any messages in that time span. If no regular messages are due for delivery when this timeout is reached, the server will send an <a href="#idle">`idle`</a> message.
-
 ## <a name="idle" href="#idle">#</a> `idle`
 Just used to keep messages flowing on the stream
 
