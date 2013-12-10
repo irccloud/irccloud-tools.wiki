@@ -4,3 +4,4 @@ This is the place to link your IRCCloud-related bookmarklets.  Please do not pas
 * [Last.fm now-playing script](https://gist.github.com/blha303/7602104) (edit `e="blha303"` to your own last.fm username)
 * [/me slaps x around a bit with a large trout](https://gist.github.com/blha303/7800947)
 * [Set all buffers as read](https://gist.github.com/blha303/7801036) (by Techman)
+* [Set all connections as away (with message)](https://gist.github.com/blha303/7901632)
