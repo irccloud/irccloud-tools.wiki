@@ -14,13 +14,12 @@ The API is still in flux and not officially supported. Methods, responses, and m
 
 ## Other stuff
 
+* [[User Scripts]]
 * [[Bookmarklets]]
 * https://chrome.google.com/webstore/search/irccloud
 * https://addons.mozilla.org/firefox/search/?q=irccloud
 * http://userstyles.org/styles/browse/irccloud
-* https://userscripts.org/tags/irccloud
 * https://github.com/search?q=irccloud
-* Firefox desktop notifications extension: http://code.google.com/p/ff-html5notifications/
 
 ## Assets
 
