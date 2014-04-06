@@ -54,6 +54,7 @@ The authenticated user's name, account details, settings and preferences. You'll
     * `time-24hr` - (bool) should we use a 24 hour clock for timestamps?
     * `time-seconds` - (bool) should we display timestamps with seconds?
     * `mode-showsymbol` - (bool) should we show full mode symbols (@, +, etc) instead of just coloured dots?
+    * `nick-colors` - (bool) should we colourise nicknames
 * `join_date` - (int UNIX timestamp in seconds) signup date
 * `autoaway` - (bool) should we mark them away after they close their last session?
 
