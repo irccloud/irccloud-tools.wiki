@@ -127,53 +127,71 @@ Errors:
 <- 400 {"success":false, "message":"email"}
 ```
 
+## <a name="unauth-post-auth-formtoken" href="#unauth-post-auth-formtoken">#</a> `auth-formtoken` UNAUTH POST
+Request a form token for login, signup and password resets
+
+```
+-> POST /chat/auth-formtoken
+<- {"success":true, "token":"1397241172970.e07910a06a086c83ba41827aa00b26ed"}
+```
+
 ## <a name="unauth-post-signup" href="#unauth-post-signup">#</a> `signup` UNAUTH POST
 Signup for an account with an invite key.
 
+* `token` - (str) <a href="unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
 * `email` - (str) account email. if this differs from the requested email the account will be unverified
 * `password` - (str) account password
 * `realname` - (str) real name
 * `invite` - (str) invite key acquired from email triggered <a href="#unauth-post-request-invite">`request-invite`</a> flow.
 
 ```
--> POST /chat/signup email=example@example.com&password=password1&realname=Joe%20Bloggs&invite=<invite_key>
+-> POST /chat/signup token=1397241172970.e07910a06a086c83ba41827aa00b26ed email=example@example.com&password=password1&realname=Joe%20Bloggs
 <- {"success":true, "session":"e07910a06a086c83ba41827aa00b26ed", "uid":1}
 ```
 Errors:
 ```
--> POST /chat/signup email=invalid.email.address
+-> POST /chat/login token=bad_or_missing_token email=example@example.com&password=password1&realname=Joe%20Bloggs
+<- 401 {"success":false, "message":"invalid_form_token"}
+```
+```
+-> POST /chat/signup token=139... email=invalid.email.address
 <- 400 {"success":false, "message":"email"}
 ```
 ```
--> POST /chat/signup email=example@example.com
+-> POST /chat/signup token=139... email=example@example.com
 <- 400 {"success":false, "message":"password"}
 ```
 ```
--> POST /chat/signup email=example@example.com&password=password1
+-> POST /chat/signup token=139... email=example@example.com&password=password1
 <- 400 {"success":false, "message":"realname"}
 ```
 ```
--> POST /chat/signup invite=<invalid_invite_key>
+-> POST /chat/signup token=139... invite=invalid_invite_key
 <- 400 {"success":false, "message":"invalid_invite"}
 ```
 ```
--> POST /chat/signup email=existing_email@example.com
+-> POST /chat/signup token=139... email=existing_email@example.com
 <- 400 {"success":false, "message":"email_exists"}
 ```
 
 ## <a name="unauth-post-login" href="#unauth-post-login">#</a> `login` UNAUTH POST
 Request an authenticated session key.
 
+* `token` - (str) <a href="unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
 * `email` - (str) account email address
 * `password` - (str) account password
 
 ```
--> POST /chat/login email=example@example.com password=correct_pass
+-> POST /chat/login token=1397241172970.e07910a06a086c83ba41827aa00b26ed email=example@example.com password=correct_pass
 <- {"success":true, "session":"e07910a06a086c83ba41827aa00b26ed", "uid":1}
 ```
 Errors:
 ```
--> POST /chat/login email=example@example.com password=wrong_pass
+-> POST /chat/login token=bad_or_missing_token email=example@example.com password=pass
+<- 401 {"success":false, "message":"invalid_form_token"}
+```
+```
+-> POST /chat/login token=139... email=example@example.com password=wrong_pass
 <- 401 {"success":false, "message":"auth"}
 ```
 
@@ -245,11 +263,11 @@ After a successful call to this method, the stream will receive a [[<code>stat_u
 
 Errors:
 ```
--> {"_reqid":1, "_method":"user-settings", "email":<invalid_email>} 
+-> {"_reqid":1, "_method":"user-settings", "email":"invalid_email"} 
 <- {"_reqid":1, "success":false, "message":"email_invalid"}
 ```
 ```
--> {"_reqid":1, "_method":"user-settings", "email":<unavailable_email>} 
+-> {"_reqid":1, "_method":"user-settings", "email":"unavailable_email"} 
 <- {"_reqid":1, "success":false, "message":"email_not_unique"}
 ```
 
