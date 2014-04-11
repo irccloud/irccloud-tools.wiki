@@ -128,7 +128,7 @@ Errors:
 ```
 
 ## <a name="unauth-post-auth-formtoken" href="#unauth-post-auth-formtoken">#</a> `auth-formtoken` UNAUTH POST
-Request a form token for login, signup and password resets
+Request a form token for <a href="#unaut-post-login">`login`</a>, <a href="#unauth-post-signup">`signup`</a> and <a href="#unauth-post-request-password-reset">`request-password-reset`</a> calls
 
 ```
 -> POST /chat/auth-formtoken
