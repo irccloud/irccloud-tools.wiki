@@ -138,7 +138,7 @@ Request a form token for login, signup and password resets
 ## <a name="unauth-post-signup" href="#unauth-post-signup">#</a> `signup` UNAUTH POST
 Signup for an account with an invite key.
 
-* `token` - (str) <a href="unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
+* `token` - (str) <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
 * `email` - (str) account email. if this differs from the requested email the account will be unverified
 * `password` - (str) account password
 * `realname` - (str) real name
@@ -177,7 +177,7 @@ Errors:
 ## <a name="unauth-post-login" href="#unauth-post-login">#</a> `login` UNAUTH POST
 Request an authenticated session key.
 
-* `token` - (str) <a href="unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
+* `token` - (str) <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
 * `email` - (str) account email address
 * `password` - (str) account password
 
