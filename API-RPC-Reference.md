@@ -198,11 +198,17 @@ Errors:
 ## <a name="unauth-post-request-password-reset" href="#unauth-post-request-password-reset">#</a> `request-password-reset` UNAUTH POST
 Request a password reset email.
 
+* `token` - (str) <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
 * `email` - (str) account email address
 
 ```
--> POST /chat/request-password-request email=example@example.com
+-> POST /chat/request-password-request token=1397241172970.e07910a06a086c83ba41827aa00b26ed email=example@example.com
 <- {"success":true}
+```
+Errors:
+```
+-> POST /chat/login token=bad_or_missing_token email=example@example.com
+<- 401 {"success":false, "message":"invalid_form_token"}
 ```
 
 ## <a name="post-heartbeat" href="#post-heartbeat">#</a> `heartbeat` POST
