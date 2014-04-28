@@ -84,9 +84,7 @@ Get list mapping of subscription plans and currency
 * `solo_paypal` - (obj) individual plan
     * `cost` (int) unit price
     * `btn` - (str) paypal button id (only if authed)
-    * `custom` - (str) paypal validation token (only if authed)  
-**Headers**
-* `asd` - (asd)
+    * `custom` - (str) paypal validation token (only if authed)
 ```
 -> GET /chat/plans
 <- {"currency":"usd", "org":{"per_seat":500}, "solo":{"amount":500}, "solo_paypal":{"cost":500,"btn":"ADLKJASD97978","custom":"8|10|1379061498|111da6c975ae5482f5e6c63b6dfbbb5a"}}
@@ -143,9 +141,8 @@ Signup for an account with an invite key.
 * `email` - (str) account email. if this differs from the requested email the account will be unverified
 * `password` - (str) account password
 * `realname` - (str) real name
-* `invite` - (str) invite key acquired from email triggered <a href="#unauth-post-request-invite">`request-invite`</a> flow.
-
-### Headers
+* `invite` - (str) invite key acquired from email triggered <a href="#unauth-post-request-invite">`request-invite`</a> flow.  
+**Headers**
 * `x-auth-formtoken` - (str) same value as <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> in `token` postdata
 
 ```
@@ -183,9 +180,8 @@ Request an authenticated session key.
 
 * `token` - (str) <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
 * `email` - (str) account email address
-* `password` - (str) account password
-
-### Headers
+* `password` - (str) account password  
+**Headers**
 * `x-auth-formtoken` - (str) same value as <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> in `token` postdata
 
 ```
@@ -206,9 +202,8 @@ Errors:
 Request a password reset email.
 
 * `token` - (str) <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
-* `email` - (str) account email address
-
-### Headers
+* `email` - (str) account email address  
+**Headers**
 * `x-auth-formtoken` - (str) same value as <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> in `token` postdata
 
 ```
