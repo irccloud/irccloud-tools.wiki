@@ -14,7 +14,7 @@ You will also need an [[<code>auth-formtoken</code>|API RPC Reference#wiki-unaut
 ```
 curl -X POST "https://www.irccloud.com/chat/auth-formtoken"
 {"success":true,"token":"1397241172970.9a87f9s7fad9f7s9f8a7fa9sd77"}
-curl -d email=XXX -d password=XXX -d token=1397241172970.9a87f9s7fad9f7s9f8a7fa9sd77 --header "x-auth-formtoken=1397241172970.9a87f9s7fad9f7s9f8a7fa9sd77" "https://www.irccloud.com/chat/login"
+curl -d email=XXX -d password=XXX -d token=1397241172970.9a87f9s7fad9f7s9f8a7fa9sd77 --header "x-auth-formtoken: 1397241172970.9a87f9s7fad9f7s9f8a7fa9sd77" "https://www.irccloud.com/chat/login"
 {"success":true,"session":"e07910a06a086c83ba41827aa00b26ed","uid":1}
 ```
 
