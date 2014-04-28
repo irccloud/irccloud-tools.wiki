@@ -9,12 +9,12 @@ The API is still in flux and not officially supported. Methods, responses, and m
 
 The first thing a client will need to do to use the API is authenticate. This is done by making an HTTPS POST request to the [[<code>login</code>|API RPC Reference#wiki-unauth-post-login]] endpoint with `email` and `password` parameters to acquire a session key.
 
-You will also need an [[<code>auth-formtoken</code>|API RPC Reference#wiki-unauth-post-auth-formtoken]] to make this call, as a prevention method against [login CSRF](http://www.ethicalhack3r.co.uk/login-cross-site-request-forgery-csrf/) attacks
+You will also need an [[<code>auth-formtoken</code>|API RPC Reference#wiki-unauth-post-auth-formtoken]] to make this call (as both post data and a header value), as a prevention method against [login CSRF](http://www.ethicalhack3r.co.uk/login-cross-site-request-forgery-csrf/) attacks
 
 ```
 curl -X POST "https://www.irccloud.com/chat/auth-formtoken"
 {"success":true,"token":"1397241172970.9a87f9s7fad9f7s9f8a7fa9sd77"}
-curl -d email=XXX -d password=XXX -d token=1397241172970.9a87f9s7fad9f7s9f8a7fa9sd77 "https://www.irccloud.com/chat/login"
+curl -d email=XXX -d password=XXX -d token=1397241172970.9a87f9s7fad9f7s9f8a7fa9sd77 --header "x-auth-formtoken=1397241172970.9a87f9s7fad9f7s9f8a7fa9sd77" "https://www.irccloud.com/chat/login"
 {"success":true,"session":"e07910a06a086c83ba41827aa00b26ed","uid":1}
 ```
 

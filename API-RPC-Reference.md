@@ -143,6 +143,8 @@ Signup for an account with an invite key.
 * `password` - (str) account password
 * `realname` - (str) real name
 * `invite` - (str) invite key acquired from email triggered <a href="#unauth-post-request-invite">`request-invite`</a> flow.
+### Headers
+* `x-auth-formtoken` - (str) same value as <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> in `token` postdata
 
 ```
 -> POST /chat/signup token=1397241172970.e07910a06a086c83ba41827aa00b26ed email=example@example.com&password=password1&realname=Joe%20Bloggs
@@ -180,6 +182,8 @@ Request an authenticated session key.
 * `token` - (str) <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
 * `email` - (str) account email address
 * `password` - (str) account password
+### Headers
+* `x-auth-formtoken` - (str) same value as <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> in `token` postdata
 
 ```
 -> POST /chat/login token=1397241172970.e07910a06a086c83ba41827aa00b26ed email=example@example.com password=correct_pass
@@ -200,6 +204,8 @@ Request a password reset email.
 
 * `token` - (str) <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> to prevent CSRF
 * `email` - (str) account email address
+### Headers
+* `x-auth-formtoken` - (str) same value as <a href="#unauth-post-auth-formtoken">`auth-formtoken`</a> in `token` postdata
 
 ```
 -> POST /chat/request-password-request token=1397241172970.e07910a06a086c83ba41827aa00b26ed email=example@example.com
