@@ -84,8 +84,9 @@ Get list mapping of subscription plans and currency
 * `solo_paypal` - (obj) individual plan
     * `cost` (int) unit price
     * `btn` - (str) paypal button id (only if authed)
-    * `custom` - (str) paypal validation token (only if authed)
-
+    * `custom` - (str) paypal validation token (only if authed)  
+**Headers**
+* `asd` - (asd)
 ```
 -> GET /chat/plans
 <- {"currency":"usd", "org":{"per_seat":500}, "solo":{"amount":500}, "solo_paypal":{"cost":500,"btn":"ADLKJASD97978","custom":"8|10|1379061498|111da6c975ae5482f5e6c63b6dfbbb5a"}}
