@@ -235,6 +235,7 @@ Regular chat message in a buffer
 * `from_host` - (str) message author origin host
 * `hostmask` - (str) full usermask: `<ident_prefix><from_name>@<from_host>`
 * `from_mode` - (str) message author channel mode at time of message
+* `from_account` - (str) message author account name at time of message
 * `self` - (bool) was this message sent from the connection user?
 * `highlight` - (bool) does this message mention the connection user or trigger a highlight word?
 
@@ -422,6 +423,7 @@ Someone left a channel. In an initialized channel context, remove them to the me
 * `from_host` - (str) member origin host
 * `hostmask` - (str) full member usermask: `<ident_prefix><from_name>@<from_name>`
 * `from_mode` - (str) member channel mode before leaving
+* `from_account` - (str) member account name
 
 ## <a name="you_parted_channel" href="#you_parted_channel">#</a> `you_parted_channel`
 The authenticated user left a channel. In an initialized channel context, Deactivate the channel
@@ -461,6 +463,7 @@ A channel member quit. In an initialized channel context, remove them from the m
 * `from_host` - (str) member origin host
 * `hostmask` - (str) full member usermask: `<ident_prefix><from_name>@<from_name>`
 * `from_mode` - (str) member channel mode before quitting
+* `from_account` - (str) member account name
 
 ## <a name="quit_server" href="#quit_server">#</a> `quit_server`
 The authenticated user quit an IRC connection. This is for logging purposes only. Rely on <a href="#status_changed">`status_changed`</a> to deactivate the connection.
