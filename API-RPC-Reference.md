@@ -127,10 +127,10 @@ Errors:
 ```
 
 ## <a name="unauth-post-auth-formtoken" href="#unauth-post-auth-formtoken">#</a> `auth-formtoken` UNAUTH POST
-Request a form token for <a href="#unauth-post-login">`login`</a>, <a href="#unauth-post-signup">`signup`</a> and <a href="#unauth-post-request-password-reset">`request-password-reset`</a> calls
+Request a form token for <a href="#unauth-post-login">`login`</a>, <a href="#unauth-post-signup">`signup`</a> and <a href="#unauth-post-request-password-reset">`request-password-reset`</a> calls. Note, you need to send a content-length header with this request
 
 ```
--> POST /chat/auth-formtoken
+-> POST /chat/auth-formtoken --header "content-length: 0"
 <- {"success":true, "token":"1397241172970.e07910a06a086c83ba41827aa00b26ed"}
 ```
 
