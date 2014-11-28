@@ -13,7 +13,7 @@ If you're just using HTTPS, each API method has its own endpoint:
 
 `https://www.irccloud.com/chat/<api_method>`
 
-Send the payload as `application/x-www-form-urlencoded` key value pairs.
+Send the payload as key value pairs, encoded with `content-type: application/x-www-form-urlencoded`.
 
 There's no need for `_reqid` or `_method` payload values for API calls made over HTTPS.
 
