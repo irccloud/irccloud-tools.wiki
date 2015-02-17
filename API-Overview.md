@@ -182,7 +182,7 @@ If it's false or not set, you need to parse and read all makeserver and makebuff
 
 ### <a name="resuming" href="#resuming">#</a> Resuming
 
-To save on bandwidth and server load, pass a `since_id` parameter of the last eid received (they are always sequential) as well as a `streamid` parameter (sent in the [[<code>header</code>|API Stream Message Reference#wiki-header]] message) to the stream endpoint when you reconnect. e.g. `wss://www.irccloud.com/?since_id=12345&streamid=9876` or `https://www.irccloud.com/chat/stream?since_id=12345&streamid=9876` This will affect the number of messages returned in the backlog. Always parse and process all backlog messages, but ignore any with an eid that has already been seen for a buffer.
+To save on bandwidth and server load, pass a `since_id` parameter of the last eid received (they are always sequential) as well as a `stream_id` parameter (sent in the [[<code>header</code>|API Stream Message Reference#wiki-header]] message as `streamid`) to the stream endpoint when you reconnect. e.g. `wss://www.irccloud.com/?since_id=12345&stream_id=9876` or `https://www.irccloud.com/chat/stream?since_id=12345&stream_id=9876` This will affect the number of messages returned in the backlog. Always parse and process all backlog messages, but ignore any with an eid that has already been seen for a buffer.
 
 ### <a name="idle" href="#idle">#</a> Idle timeout
 
