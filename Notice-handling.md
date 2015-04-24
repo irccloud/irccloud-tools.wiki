@@ -27,14 +27,14 @@
 
 ### Examples
 
-#### Channel targeted notices (both user and server sourced)
+#### User or server sourced / Channel targeted
 
     :server.example.com NOTICE #channel :message
     :nick!user@host.com NOTICE #channel :message
 
 Source | Target | Destination
 --- | --- | ---
-server hostname or nick | channel | channel only
+server hostname or user | channel | channel only
 
 
 ##### Notification bots
@@ -54,7 +54,7 @@ server hostname or nick | channel | channel only
 
 ----
 
-#### Server sourced notices
+#### Server sourced / User targeted
 
     :server.example.com NOTICE * :message
 
@@ -73,13 +73,13 @@ server hostname | varies: *, Auth, connecting user (ignored) | server buffer onl
 
 ----
 
-#### User sourced notices
+#### User sourced / User targeted
 
     :nick!user@host.com NOTICE mynick :message
 
 Source | Target | Destination
 --- | --- | ---
-nickname | connecting user (ignored) | server buffer, if a PM already exists with the source a copy is sent there too
+user | connecting user (ignored) | server buffer, if a PM already exists with the source a copy is sent there too
 
 ##### Auth status on connect/identify
     19:07 <NickServ> This nickname is registered. Please choose a different nickname, or identify via /msg NickServ identify <password>.
