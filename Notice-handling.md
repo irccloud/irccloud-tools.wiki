@@ -15,6 +15,14 @@
 
 ---
 
+### Categories of use:
+* Notifications set up by a channel maintainer
+* Global announcements from a server admin
+* Standard connection handshake
+* Notifications about a personal account or connection
+* Response to a query
+* On-join/on-connect messaging/advertising
+
 ### Channel notices
 
 Source | Target | Destination
