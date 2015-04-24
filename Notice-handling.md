@@ -1,3 +1,13 @@
+### Categories of use
+* Notifications set up by a channel maintainer
+* Global announcements from a server admin
+* Standard connection handshake
+* Notifications about a personal account or connection
+* Response to a query
+* On-join/on-connect messaging/advertising
+
+---
+
 ### Client handling
 
 * Notices are rendered as monospace, with a shaded background, and only prefixed with the source if it's a nickname
@@ -12,16 +22,6 @@
     * Source is a server hostname
     * Destination is sever buffer and message has been copied to PM buffer
 * Notices sent to a PM buffer do not increment its highlight count the way PRIVMSG does
-
----
-
-### Categories of use
-* Notifications set up by a channel maintainer
-* Global announcements from a server admin
-* Standard connection handshake
-* Notifications about a personal account or connection
-* Response to a query
-* On-join/on-connect messaging/advertising
 
 ---
 
