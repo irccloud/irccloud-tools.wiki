@@ -21,7 +21,7 @@ The API is still in flux and not officially supported. Methods, responses, and m
 * [User Styles](http://userstyles.org/styles/browse/irccloud)
 * [Github repositories](https://github.com/search?q=irccloud)
 
-### Web Apps
+### Firefox OS
 * [IRCCloud Notifier by Eeems](https://github.com/Eeems/IRCCloudNotifier/)
 
 ## Assets
