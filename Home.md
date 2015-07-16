@@ -12,15 +12,17 @@ The API is still in flux and not officially supported. Methods, responses, and m
 * [[Stream Message Reference|API Stream Message Reference]]
 * [[RPC Reference|API RPC Reference]]
 
-## Other stuff
+## Extend IRCCloud
 
 * [[User Scripts]]
 * [[Bookmarklets]]
-* https://chrome.google.com/webstore/search/irccloud
-* https://addons.mozilla.org/firefox/search/?q=irccloud
-* https://github.com/Eeems/IRCCloudNotifier/
-* http://userstyles.org/styles/browse/irccloud
-* https://github.com/search?q=irccloud
+* [Chrome Add-ons](https://chrome.google.com/webstore/search/irccloud)
+* [Firefox Add-ons](https://addons.mozilla.org/firefox/search/?q=irccloud)
+* [User Styles](http://userstyles.org/styles/browse/irccloud)
+* [Github repositories](https://github.com/search?q=irccloud)
+
+### Web Apps
+* [IRCCloud Notifier by Eeems](https://github.com/Eeems/IRCCloudNotifier/)
 
 ## Assets
 
