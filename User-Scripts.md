@@ -1,4 +1,5 @@
-[Check out the user scripts in userscripts.org](https://userscripts.org/scripts/search?q=irccloud&submit=Search)
+* [Userscripts on OpenUserJS](https://openuserjs.org/?q=irccloud)
+* [Userscripts on Greasyfork](https://greasyfork.org/en/scripts/search?q=irccloud)
 
 ##  Scripts hosted on Github
 * [Send with Style (enables text styles)](https://github.com/dogancelik/irccloud-sws)
