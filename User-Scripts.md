@@ -7,3 +7,4 @@ Notice: Userscripts.org is down forever.
 * [Send with Style (enables text styles)](https://github.com/dogancelik/irccloud-sws)
 * [Twitch Emoticons](https://github.com/dogancelik/irccloud-twitch-emoticons)
 * [Auto Reconnect](https://github.com/dogancelik/irccloud-auto-reconnect)
+* [Collapser](https://github.com/dogancelik/irccloud-collapser)
