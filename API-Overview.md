@@ -23,10 +23,10 @@ Set this key as the `session` cookie value for all further requests.
 ## <a name="stream-endpoints" href="#stream-endpoints">#</a> Stream endpoints
 
 ### WebSocket
-`wss://www.irccloud.com/`  
+`wss://api.irccloud.com/`  
 
 The following header must be present:  
-`Origin: https://www.irccloud.com`
+`Origin: https://api.irccloud.com`
 
 Example request:
 <pre>
@@ -36,8 +36,8 @@ Connection: Upgrade
 User-Agent: [REDACTED]
 Cookie: session=[REDACTED]
 Sec-WebSocket-Key: [REDACTED]==
-Host: www.irccloud.com
-Origin: https://www.irccloud.com
+Host: api.irccloud.com
+Origin: https://api.irccloud.com
 Sec-WebSocket-Version: 13
 </pre>
 
