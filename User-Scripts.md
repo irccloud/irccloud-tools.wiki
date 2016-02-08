@@ -8,3 +8,4 @@ Notice: Userscripts.org is down forever.
 * [Twitch Emoticons](https://github.com/dogancelik/irccloud-twitch-emoticons)
 * [Auto Reconnect](https://github.com/dogancelik/irccloud-auto-reconnect)
 * [Collapser](https://github.com/dogancelik/irccloud-collapser)
+* [Highlights Buffer for IRCCloud](https://github.com/luser/irccloud-highlight)
