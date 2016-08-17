@@ -154,7 +154,6 @@ Marks the start of a connection backlog block
 * `away` - (str|bool) user's away status on this connection
 * `status` - (str) connection status. see <a href="#status_changed">`status_changed`</a>
 * `fail_info` - (obj) connection failure info. see <a href="#status_changed">`status_changed`</a>
-* `lag` - (int) lag in microseconds. see <a href="#connection_lag">`connection_lag`</a>
 * `ircserver` - (str) fully resolved IRC server hostname
 * `ident_prefix` - (str) if the username has been ident verified this will be `~` otherwise blank.
 * `user` - (str) connection username (automatically chosen and unchangeable, takes the form `users.<uid>`)
@@ -254,7 +253,6 @@ If a connection status unexpectedly changes to `disconnected`, it will immediate
     * `ehostunreach` - Host unreachable
     * `econnrefused` - Connection refused
     * `nxdomain` - Invalid hostname
-    * `server_ping_timeout` - PING timeout
     * `ssl_certificate_error` - SSL certificate error
     * `ssl_error` - SSL error
     * `crash` - Connection crashed
@@ -265,12 +263,6 @@ If a connection status unexpectedly changes to `disconnected`, it will immediate
 Once a certain number of failed attempts have been made, the server will give up, at which point the status will remain at `disconnected` and `fail_info` will contain a `give_up` value of `true`.
 
 A status of `ip_retry` indicates that this connection's hostname resolved to multiple IP addresses, and the server is now retrying on a new IP. `fail_info` will contain the error text (`error`) and the failed IPv4/6 address (`ip`)
-
-## <a name="connection_lag" href="#connection_lag">#</a> `connection_lag`
-Current PING lag between the server and an IRC network
-
-* `cid` - (int) connection id
-* `lag` - (int) lag in microseconds
 
 ## <a name="heartbeat_echo" href="#heartbeat_echo">#</a> `heartbeat_echo`
 Sent to all stream clients when a [[<code>heartbeat</code>|API RPC Reference#wiki-post-heartbeat]] API call is received.
@@ -292,6 +284,7 @@ Regular chat message in a buffer
 * `hostmask` - (str) full usermask: `<ident_prefix><from_name>@<from_host>`
 * `from_mode` - (str) message author channel mode at time of message
 * `from_account` - (str) message author account name at time of message
+* `from_realname` - (str) message author realname at time of message
 * `self` - (bool) was this message sent from the connection user?
 * `highlight` - (bool) does this message mention the connection user or trigger a highlight word?
 
@@ -391,6 +384,8 @@ Message values same as <a href="#channel_mode">`channel_mode`</a> with the follo
 * `target_name` - (str) member's username
 * `target_host` - (str) member's origin host
 * `target_hostmask` - (str) member's full usermask: `<ident_prefix><from_name>@<from_host>`
+* `target_account` - (str) member account name
+* `target_realname` - (str) member realname
 
 ## <a name="member_updates" href="#member_updates">#</a> `member_updates`
 Map of channel member detail updates retrieved from periodic /who queries. Includes away status, real name, ircserver, usermask, etc. Update each member's details in the member list.
@@ -480,6 +475,7 @@ Someone left a channel. In an initialized channel context, remove them to the me
 * `hostmask` - (str) full member usermask: `<ident_prefix><from_name>@<from_name>`
 * `from_mode` - (str) member channel mode before leaving
 * `from_account` - (str) member account name
+* `from_realname` - (str) member realname
 
 ## <a name="you_parted_channel" href="#you_parted_channel">#</a> `you_parted_channel`
 The authenticated user left a channel. In an initialized channel context, Deactivate the channel
@@ -500,6 +496,9 @@ A channel member was kicked. In an initialized channel context, remove them from
 * `kicker_name` - (str) kicker username
 * `kicker_host` - (str) kicker origin host
 * `kicker_hostmask` - (str) full kicker usermask: `<kicker_ident_prefix><kicker_name>@<kicker_host>`
+* `kicker_mode` - (str) kicker channel mode before leaving
+* `kicker_account` - (str) kicker account name
+* `kicker_realname` - (str) kicker realname
 
 ## <a name="you_kicked_channel" href="#you_kicked_channel">#</a> `you_kicked_channel`
 The authenticated user was kicked from a channel. In an initialized channel context, deactivate the channel.
@@ -520,6 +519,7 @@ A channel member quit. In an initialized channel context, remove them from the m
 * `hostmask` - (str) full member usermask: `<ident_prefix><from_name>@<from_name>`
 * `from_mode` - (str) member channel mode before quitting
 * `from_account` - (str) member account name
+* `from_realname` - (str) member realname
 
 ## <a name="quit_server" href="#quit_server">#</a> `quit_server`
 The authenticated user quit an IRC connection. This is for logging purposes only. Rely on <a href="#status_changed">`status_changed`</a> to deactivate the connection.
