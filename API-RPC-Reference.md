@@ -358,7 +358,7 @@ TODO examples
 ## <a name="post-change-password" href="#post-change-password">#</a> `change-password` POST
 Change an account password.
 
-* `oldpassword` - (str) current password. needed for extra security
+* `password` - (str) current password. needed for extra security
 * `newpassword` - (str) desired new password
 
 TODO examples
