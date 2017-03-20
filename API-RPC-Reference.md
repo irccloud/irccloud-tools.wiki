@@ -498,3 +498,29 @@ Request whois information for a nick. This will result in a [[<code>whois_respon
 * `server` - (str) [optional] if the ircserver for this nick is know, provide it for more detailed results
 
 TODO examples
+
+## <a name="paste" href="#post-paste">#</a> `paste` POST
+Create a text snippet.
+
+* `name` - (str) [optional] snippet filename
+* `contents` - (str) snippet text
+* `extension` - (str) snippet file extension
+
+TODO examples
+
+## <a name="edit-pastebin" href="#post-edit-pastebin">#</a> `edit-pastebin` POST
+Edit a text snippet.
+
+* `id` - (str) snippet id
+* `name` - (str) [optional] snippet filename
+* `body` - (str) snippet text
+* `extension` - (str) snippet file extension
+
+TODO examples
+
+## <a name="delete-paste" href="#post-delete-paste">#</a> `delete-paste` POST
+Delete a text snippet.
+
+* `id` - (str) snippet id
+
+TODO examples
