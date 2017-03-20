@@ -499,6 +499,13 @@ Request whois information for a nick. This will result in a [[<code>whois_respon
 
 TODO examples
 
+## <a name="pastebins" href="#get-pastebins">#</a> `pastebins` GET
+List a page of text snippets.
+
+* `page` - (int) page number
+
+TODO examples
+
 ## <a name="paste" href="#post-paste">#</a> `paste` POST
 Create a text snippet.
 
