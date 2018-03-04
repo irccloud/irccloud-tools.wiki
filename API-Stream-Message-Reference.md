@@ -58,6 +58,7 @@ If an attribute doesn't make sense in the context of a specific message, it will
 - [self_details](#self_details)
 - [server_details_changed](#server_details_changed)
 - [set_ignores](#set_ignores)
+- [set_shard](#set_shard)
 - [stat_user](#stat_user)
 - [status_changed](#status_changed)
 - [user_away](#user_away)
@@ -619,6 +620,13 @@ Update the list of ignored user masks.
 
 * `cid` - (int) connection id
 * `masks` - (array) list of usermasks to ignore
+
+## <a name="set_shard" href="#set_shard">#</a> `set_shard`
+Update the session cookie and websocket URL.  Use these values for future websocket connections.
+
+* `cookie` - (str) new session cookie
+* `websocket_host` - (str) new websocket URL hostname
+* `websocket_path` - (str) new websocket URL path
 
 ## <a name="link_channel" href="#link_channel">#</a> `link_channel`
 Channel name has been linked to another channel. This message is received when a user is redirected after trying to join a channel alias. Log and make sure anything waiting on the join request to be acknowledged is sorted, if relevant.
