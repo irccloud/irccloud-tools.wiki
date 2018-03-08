@@ -178,8 +178,8 @@ Information for a connection buffer
     * `channel`
     * `conversation`
 * `name` - (str) buffer name
-* `deferred` - (bool) when true, no events will be included in the backlog, and must only be fetched via a [[<code>backlog</code>|API RPC Reference#wiki-get-backlog]] API call when needed.
-* `timeout` - (bool) this is a special case of `deferred` that indicates the server timed out fetching backlog for this buffer. This can lead to hidden highlights in joined channels and conversations. Clients should fetch the [[<code>backlog</code>|API RPC Reference#wiki-get-backlog]] immediately.
+* `deferred` - (bool) when true, no events will be included in the backlog, and must only be fetched via a [[backlog|API RPC Reference#wiki-get-backlog]] API call when needed.
+* `timeout` - (bool) this is a special case of `deferred` that indicates the server timed out fetching backlog for this buffer. This can lead to hidden highlights in joined channels and conversations. Clients should fetch the [[backlog|API RPC Reference#wiki-get-backlog]] immediately.
 * `archived` - (bool) when true, this buffer should be display less prominently in the buffer list.
 * `min_eid` - (int eid) earliest event id available on the server
 * `created` - (int UNIX timestamp in microseconds) buffer creation date
@@ -266,7 +266,7 @@ Once a certain number of failed attempts have been made, the server will give up
 A status of `ip_retry` indicates that this connection's hostname resolved to multiple IP addresses, and the server is now retrying on a new IP. `fail_info` will contain the error text (`error`) and the failed IPv4/6 address (`ip`)
 
 ## <a name="heartbeat_echo" href="#heartbeat_echo">#</a> `heartbeat_echo`
-Sent to all stream clients when a [[<code>heartbeat</code>|API RPC Reference#wiki-post-heartbeat]] API call is received.
+Sent to all stream clients when a [[heartbeat|API RPC Reference#wiki-post-heartbeat]] API call is received.
 
 * `seenEids` - (str JSON map cid => bid => eid) maximum seen eid for a buffer. use this to keep the `last_seen_eid` value from <a href="#makebuffer">`makebuffer`</a> in sync. ignore any eids lower than the client's local value.
 

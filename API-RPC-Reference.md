@@ -217,10 +217,10 @@ Errors:
 ```
 
 ## <a name="post-heartbeat" href="#post-heartbeat">#</a> `heartbeat` POST
-Inform the server of unread/selected state. These values will be echoed to all stream clients as the [[<code>heartbeat_echo</code>|API Stream Message Reference#wiki-heartbeat_echo]] message
+Inform the server of unread/selected state. These values will be echoed to all stream clients as the [[heartbeat_echo|API Stream Message Reference#wiki-heartbeat_echo]] message
 
 * `selectedBuffer` - (int bid) last select buffer id
-* `seenEids` - (str JSON map cid => bid => eid) maximum seen eid for a buffer. should only be set if it's changed since the `last_seen_eid` value in the [[<code>makebuffer</code>|API Stream Message Reference#wiki-makebuffer]] message
+* `seenEids` - (str JSON map cid => bid => eid) maximum seen eid for a buffer. should only be set if it's changed since the `last_seen_eid` value in the [[makebuffer|API Stream Message Reference#wiki-makebuffer]] message
 
 ```
 -> {"_reqid":1, "_method":"heartbeat", "selectedBuffer":2, "seenEids":"{\\"3\":{\\"4\\":1343825583263721}}"} 
@@ -246,7 +246,7 @@ If `msg` starts with a forward slash `/` it will be parsed as a special command 
 <- {"_reqid":1, "success":true, "type":"open_buffer", "cid":2, "name":"#channel"}
 ```
 
-`open_buffer` mainly exists for the case where you send a pm to another user from a different channel with `/msg their_nick message`, in which case, the `to` request value and `name` response value will be different. In this case, the client should switch views to the buffer indicated by `name`. The stream should already have sent [[<code>makebuffer</code>|API Stream Message Reference#wiki-makebuffer]] by this point. This is one of the reasons WebSocket is preferred, as separate HTTPS requests may introduce some awkward synchronicity issues here.
+`open_buffer` mainly exists for the case where you send a pm to another user from a different channel with `/msg their_nick message`, in which case, the `to` request value and `name` response value will be different. In this case, the client should switch views to the buffer indicated by `name`. The stream should already have sent [[makebuffer|API Stream Message Reference#wiki-makebuffer]] by this point. This is one of the reasons WebSocket is preferred, as separate HTTPS requests may introduce some awkward synchronicity issues here.
 
 Here's an example to illustrate, where a message is directed at the server console by using `*` as the `to` value.
 
@@ -260,7 +260,7 @@ If request: `to` and response: `name` are the same, as in the first example, the
 ## <a name="post-user-settings" href="#post-user-settings">#</a> `user-settings` POST
 Save account settings. Not to be confused with <a href="#post-set-prefs">`set-prefs`</a>.
 
-After a successful call to this method, the stream will receive a [[<code>stat_user</code>|API Stream Message Reference#wiki-stat_user]] message with the updated values.
+After a successful call to this method, the stream will receive a [[stat_user|API Stream Message Reference#wiki-stat_user]] message with the updated values.
 
 * `email` - (str) account email address. if this is changed the account will be marked as unverified.
 * `realname` - (str) real name
@@ -286,7 +286,7 @@ Errors:
 ## <a name="post-set-prefs" href="#post-set-prefs">#</a> `set-prefs` POST
 Store ad-hoc client preferences. Not to be confused with <a href="#post-set-prefs">`user-settings`</a>.
 
-These are for preferences only used by the client and can contain any arbitrary JSON encoded key value. They correspond to `prefs` in the [[<code>stat_user</code>|API Stream Message Reference#wiki-stat_user]] message.
+These are for preferences only used by the client and can contain any arbitrary JSON encoded key value. They correspond to `prefs` in the [[stat_user|API Stream Message Reference#wiki-stat_user]] message.
 
 **IMPORTANT** The full prefs object must be passed back with each call to this method to avoid wiping existing prefs. The value is stored in the database without processing.
 
@@ -312,7 +312,7 @@ Re-send a verification email for unverified accounts
 ```
 
 ## <a name="post-add-server" href="#post-add-server">#</a> `add-server` POST
-Add a new connection. On success, the stream will start receiving messages for the connection, starting with a [[<code>makeserver</code>|API Stream Message Reference#wiki-makeserver]] message.
+Add a new connection. On success, the stream will start receiving messages for the connection, starting with a [[makeserver|API Stream Message Reference#wiki-makeserver]] message.
 
 * `hostname` - (str) connection hostname
 * `port` - (int) connection port
@@ -328,7 +328,7 @@ Add a new connection. On success, the stream will start receiving messages for t
 TODO examples
 
 ## <a name="post-edit-server" href="#post-edit-server">#</a> `edit-server` POST
-Edit a connection's details. On successful edit, the stream will receive a [[<code>server_details_changed</code>|API Stream Message Reference#wiki-server_details_changed]] message.
+Edit a connection's details. On successful edit, the stream will receive a [[server_details_changed|API Stream Message Reference#wiki-server_details_changed]] message.
 
 Note: The values are mostly the same as <a href="#post-add-server">`add-server`</a> with the addition of `cid`. Also `channels` isn't supported. Auto channels are edited by joining/parting them individually.
 
@@ -348,7 +348,7 @@ Note: The values are mostly the same as <a href="#post-add-server">`add-server`<
 TODO examples
 
 ## <a name="post-add-default-server" href="#post-add-default-server">#</a> `add-default-server` POST
-Add the default server connection, only `nickname` and `realname` and needed for this call, the other details are provided by the server. On success, the stream will start receiving messages for the connection, starting with a [[<code>makeserver</code>|API Stream Message Reference#wiki-makeserver]] message.
+Add the default server connection, only `nickname` and `realname` and needed for this call, the other details are provided by the server. On success, the stream will start receiving messages for the connection, starting with a [[makeserver|API Stream Message Reference#wiki-makeserver]] message.
 
 * `nickname` - (str) nickname
 * `realname` - (str) real name
@@ -425,7 +425,7 @@ Reconnect a connection.
 TODO examples
 
 ## <a name="post-ns-help-register" href="#post-ns-help-register">#</a> `ns-help-register` POST
-Request NickServ help pages. (the NickServ bot will respond with a series of [[<code>notice</code>|API Stream Message Reference#wiki-notice]] messages if available).
+Request NickServ help pages. (the NickServ bot will respond with a series of [[notice|API Stream Message Reference#wiki-notice]] messages if available).
 
 * `cid` - (int) connection id
 
@@ -491,7 +491,7 @@ Remove a buffer permanently.
 TODO examples
 
 ## <a name="post-whois" href="#post-whois">#</a> `whois` POST
-Request whois information for a nick. This will result in a [[<code>whois_response</code>|API Stream Message Reference#wiki-whois_response]] message.
+Request whois information for a nick. This will result in a [[whois_response|API Stream Message Reference#wiki-whois_response]] message.
 
 * `cid` - (int) connection id
 * `nick` - (str) nickname to query
