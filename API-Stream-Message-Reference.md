@@ -12,8 +12,8 @@ The messages listed here are the bare minimum needed to control application stat
 
 If an attribute doesn't make sense in the context of a specific message, it will either be absent from the message or its value will be `-1`.
 
-## <a name="toc" href="#toc">#</a> `Table of Contents`
-##Table of Contents
+## <a name="toc" href="#toc">#</a> Table of Contents
+
 - [away](#away)
 - [backlog_complete](#backlog_complete)
 - [backlog_starts](#backlog_starts)
