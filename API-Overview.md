@@ -9,7 +9,7 @@ The API is still in flux and not officially supported. Methods, responses, and m
 
 The first thing a client will need to do to use the API is authenticate. This is done by making an HTTPS POST request to the [[login|API RPC Reference#wiki-unauth-post-login]] endpoint with `email` and `password` parameters to acquire a session key.
 
-You will also need an [[auth-formtoken|API RPC Reference#wiki-unauth-post-auth-formtoken]] to make this call (as both post data and a header value), as a prevention method against [login CSRF](http://www.ethicalhack3r.co.uk/login-cross-site-request-forgery-csrf/) attacks
+You will also need an [[auth-formtoken|API RPC Reference#wiki-unauth-post-auth-formtoken]] to make this call (as both post data and a header value), as a prevention method against login CSRF attacks
 
 ```
 curl -X POST "https://www.irccloud.com/chat/auth-formtoken" --header "content-length: 0"
