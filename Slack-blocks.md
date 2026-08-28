@@ -36,6 +36,8 @@ Renders image and text elements
 
 # Accessory
 
+An attached block element. Only image supported
+
 # Call
 Deprecated, can't find docs for this anymore
 * call.v1.app_icon_urls.image_48
@@ -59,3 +61,5 @@ Render objects/elements as an attached section
 * rows (array of columns)
 * row[i].type=raw_text (column is a text object)
 * row[i].type=rich_text (column is a rich text block)
+
+Renders as a `<table>`
