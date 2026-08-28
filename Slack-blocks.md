@@ -8,8 +8,9 @@ https://docs.slack.dev/reference/block-kit/blocks/divider-block/
 Rendered as `<hr>`
 
 # Image (block and element)
-https://docs.slack.dev/reference/block-kit/blocks/image-block/
+https://docs.slack.dev/reference/block-kit/blocks/image-block/ and
 https://docs.slack.dev/reference/block-kit/block-elements/image-element/
+
 * image_url
 * image_width
 * image_height
@@ -34,12 +35,9 @@ https://docs.slack.dev/reference/block-kit/blocks/context-block/
 
 Renders image and text elements
 
-# Accessory
-
-An attached block element. Only image supported
-
 # Call
 Deprecated, can't find docs for this anymore
+## 
 * call.v1.app_icon_urls.image_48
 * call.v1.name
 * call.v1.date_start
@@ -50,6 +48,7 @@ Renders as call info and a button that links out to slack
 
 # Section
 https://docs.slack.dev/reference/block-kit/blocks/section-block/
+
 * text (object)
 * fields (array of text objects)
 * accessory (another block element - only image element rendered)
@@ -57,6 +56,7 @@ https://docs.slack.dev/reference/block-kit/blocks/section-block/
 Render objects/elements as an attached section
 
 # Table
+https://docs.slack.dev/reference/block-kit/blocks/table-block/
 
 * rows (array of columns)
 * row[i].type=raw_text (column is a text object)
