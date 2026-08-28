@@ -37,7 +37,7 @@ Renders image and text elements
 
 # Call
 Deprecated, can't find docs for this anymore
-## 
+
 * call.v1.app_icon_urls.image_48
 * call.v1.name
 * call.v1.date_start
